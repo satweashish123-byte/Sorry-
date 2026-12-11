@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Surprise ❤️</title>
+<style>
+:root{--red:#c90032;--deep:#a8002c;--pink:#fff0f5;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+body{background:#c90032;color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+button{font:inherit;cursor:pointer;border:0}
+.hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-color:#fff7f9;background-image:radial-gradient(#d9003b 4px,transparent 5px),radial-gradient(#ff9bb7 3px,transparent 4px);background-size:39px 39px,59px 59px;background-position:0 0,14px 19px;animation:heartDrift 16s linear infinite}
+@keyframes heartDrift{from{background-position:0 0}to{background-position:44px 88px}}
+.page{min-height:100svh;display:none;position:relative;padding:22px;overflow:hidden;z-index:1}
+.page.active{display:flex;align-items:center;justify-content:center;animation:fadeIn .55s ease}
+/* Gift list scroll fix: use the document's natural scrolling, not a nested scroll area. */
+#gifts.page.active{display:block;min-height:100vh;min-height:100svh;height:auto;overflow:visible;padding:10px 10px 48px;overscroll-behavior:auto;-webkit-overflow-scrolling:touch;}
+#gifts .gift-page{width:min(1000px,100%);margin:0 auto;padding:18px 0 36px;min-height:0;height:auto;overflow:visible;}
+#gifts .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(760px,100%);margin:0 auto;flex-shrink:0;align-content:start;grid-auto-rows:auto;}
+@media(max-width:650px){#gifts.page.active{padding:8px 8px 52px;}#gifts .gift-page{padding-bottom:40px;}#gifts .gifts{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+@keyframes fadeIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.panel{width:min(1120px,100%);min-height:min(650px,calc(100svh - 44px));display:grid;grid-template-columns:1fr 1fr;background:var(--red);box-shadow:0 18px 45px #6b001e55;overflow:hidden}
+.photo-side{background:#fff7f9;display:flex;align-items:center;justify-content:center;padding:25px;position:relative;overflow:hidden}
+.photo-heart{width:min(430px,100%);aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 0 #fff)}
+.photo-heart:before{content:"";position:absolute;inset:-8px;background:#fff;border:7px dotted #f6b5c6;clip-path:polygon(50% 92%,10% 57%,2% 38%,3% 22%,14% 10%,29% 8%,42% 19%,50% 30%,58% 19%,72% 8%,87% 10%,98% 25%,98% 40%,88% 57%);animation:heartPulse 2.4s ease-in-out infinite}
+.photo-heart img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;clip-path:polygon(50% 92%,10% 57%,2% 38%,3% 22%,14% 10%,29% 8%,42% 19%,50% 30%,58% 19%,72% 8%,87% 10%,98% 25%,98% 40%,88% 57%);animation:heartPulse 2.4s ease-in-out infinite}
+@keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.photo-placeholder{font-size:110px;color:#c90032;position:absolute;z-index:2}
+.right-side{padding:35px 25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;background:#c90032}
+.lock-icon{font-size:29px;animation:lockBob 2s ease-in-out infinite}
+@keyframes lockBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(22px,3vw,34px)}
+.kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffe1e9}
+.sub{color:#ffe4eb;max-width:360px;line-height:1.5}
+.code-dots{display:flex;gap:8px;margin:0 0 2px}
+.code-dots span{width:38px;height:38px;border:3px solid #fff;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;color:#c90032;background:#fff8fa}
+.keypad{display:grid;grid-template-columns:repeat(3,54px);gap:9px}
+.key{width:54px;height:43px;border-radius:50%;background:#fff4f6;color:#a8002c;font-size:22px;font-weight:800;box-shadow:0 3px 0 #8b001f;transition:transform .12s}
+.key:active{transform:scale(.9)}
+.pill{padding:10px 27px;border-radius:25px;background:#fff2f5;color:#a0002a;font-weight:800;box-shadow:0 4px 0 #7c001f;transition:.2s}
+.pill:active{transform:translateY(2px)}
+.tiny{font-size:12px;color:#ffe0e8}.error{font-size:clamp(26px,5vw,44px);font-weight:900}
+.cute{font-size:75px}
+.gift-page{width:min(1000px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:25px;padding:18px 0}.page.active{min-height:100svh}.gift-page h1{font-size:clamp(32px,5vw,56px);text-shadow:0 4px 0 #8d0025}.gift-page .sub{font-size:18px}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;width:min(760px,100%)}
+.gift{border:2px solid #fff4f6;border-radius:12px;background:#d9003b;padding:22px 10px 14px;min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 0 #8d0025;transition:.2s}
+.gift:hover{transform:translateY(-5px)}.gift .emoji{font-size:58px}.gift b{color:#fff}.gift small{color:#ffdce5}
+.paper{background:#fff8e9;color:#6b2332;box-shadow:0 12px 28px #58001955;transform:rotate(-1deg);padding:30px;width:min(440px,100%);min-height:260px;text-align:left}
+.paper h2{font-family:Georgia,serif;font-style:italic;text-align:center;margin:0 0 22px}.paper p{font-family:Georgia,serif;font-size:17px;white-space:pre-line;line-height:1.55}
+.memory-strip{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.memory{width:125px;height:155px;background:#fff;padding:8px 8px 24px;box-shadow:0 5px 12px #50001b66;transform:rotate(-3deg)}.memory:nth-child(2){transform:rotate(3deg)}.memory img{width:100%;height:100%;object-fit:contain;background:#ffd8e1}.memory span{color:#9b0030;font-size:11px}
+.calendar{background:#fff5f6;color:#b00030;width:min(520px,100%);padding:22px;border-radius:8px;box-shadow:0 12px 28px #54001b66}.calendar h2{font-family:Georgia,serif;font-style:italic;margin-bottom:15px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{padding:10px 0;border:1px solid #ffd0dc;border-radius:5px}.day.special{background:#c90032;color:white;font-weight:bold;box-shadow:0 0 0 3px #ffc3d2}
+.final-card{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;width:min(900px,100%);background:#b9002d;padding:20px;border:2px solid white}.final-photo{height:330px;background:#fff0f4;display:flex;align-items:center;justify-content:center;overflow:hidden}.final-photo img{width:100%;height:100%;object-fit:contain;background:#fff0f5}.reasons{font-size:clamp(24px,4vw,40px);font-weight:900;line-height:1.15;text-align:left}.reasons span{display:block;color:#ffe1e9;font-size:clamp(16px,2vw,22px);margin-top:15px}.reason-card{width:min(760px,100%);background:linear-gradient(145deg,#fff8fa,#ffd9e3);color:#9c002d;border:3px solid white;border-radius:28px;padding:clamp(22px,5vw,46px);box-shadow:0 18px 0 #850020,0 24px 40px #52001966;position:relative;overflow:hidden;animation:cardIn .5s ease}.reason-card:before{content:"💗";position:absolute;font-size:100px;opacity:.10;right:-5px;top:-20px;transform:rotate(20deg)}@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}.reason-number{font-size:15px;letter-spacing:3px;font-weight:900;color:#d0003a}.reason-text{font-size:clamp(23px,4vw,38px);font-weight:900;line-height:1.35;margin:20px 0;position:relative}.reaction-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.reaction{border:2px solid #f5a5bc;background:#fff;color:#b00030;border-radius:25px;padding:10px 15px;font-size:18px;box-shadow:0 4px 0 #e9a0b4;transition:.2s}.reaction:active{transform:scale(.9)}.reaction-note{font-weight:bold;min-height:24px;color:#fff}.reason-progress{width:min(420px,90%);height:8px;background:#8b0027;border-radius:10px;overflow:hidden}.reason-progress div{height:100%;width:4.76%;background:#fff0f4;transition:width .35s}.sparkle{position:fixed;pointer-events:none;z-index:20;animation:floatUp 1.2s ease-out forwards;font-size:24px}@keyframes floatUp{to{transform:translateY(-130px) rotate(35deg) scale(1.5);opacity:0}}.back{margin-top:5px;background:transparent;color:white;text-decoration:underline;font-size:13px}.toast{min-height:18px;font-weight:bold;color:#ffe1e9}
+@media(max-width:650px){.page{padding:10px}.panel{grid-template-columns:1fr;min-height:calc(100svh - 20px)}.photo-side{min-height:290px;padding:18px}.photo-heart{width:min(330px,90%)}.right-side{padding:22px 14px 26px}.code-dots span{width:32px;height:34px}.keypad{grid-template-columns:repeat(3,48px)}.key{width:48px;height:40px}.gifts{gap:8px}.gift{padding:14px 5px;min-height:145px}.gift .emoji{font-size:42px}.gift b{font-size:13px}.final-card{grid-template-columns:1fr}.final-photo{height:260px}.reasons{text-align:center}.paper{padding:24px}.day{padding:8px 0;font-size:13px}}
+
+.quote-card{width:min(760px,100%);padding:clamp(25px,5vw,55px);border-radius:28px;background:linear-gradient(145deg,#fff,#ffe2eb);color:#97002b;border:3px solid white;box-shadow:0 14px 0 #f4a3ba,0 22px 45px #6c002133;position:relative;overflow:hidden;animation:cardIn .6s ease}
+.quote-mark{font-family:Georgia,serif;font-size:90px;line-height:.7;color:#ec6e94}.quote-card p{font-size:clamp(23px,4.5vw,39px);font-weight:900;line-height:1.55;margin:18px 0 24px}.quote-sign{font-size:18px;font-weight:bold;margin-bottom:24px;color:#c90032}.quote-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.quote-chips span{background:#fff;color:#a0002a;border:1px solid #ffc1d1;padding:10px 16px;border-radius:30px;font-weight:bold}
+.future-scene{position:relative;width:min(650px,100%);height:280px;border-radius:28px;overflow:hidden;background:linear-gradient(#2b1245,#6b2a68 65%,#f39bb1);border:3px solid white;box-shadow:0 14px 0 #8d0025;animation:cardIn .6s ease}.moon{position:absolute;right:13%;top:20px;font-size:55px;animation:lockBob 3s ease-in-out infinite}.stars{position:absolute;left:8%;top:25px;font-size:25px;letter-spacing:8px;color:#fff}.house{position:absolute;bottom:30px;left:15%;font-size:95px;filter:drop-shadow(0 5px 4px #310d3d)}.couple-emoji{position:absolute;bottom:37px;left:48%;font-size:65px;animation:heartPulse 2s infinite}.ground{position:absolute;bottom:0;left:0;right:0;height:35px;background:#39203e}.future-note{width:min(650px,100%);padding:24px;background:#fff6f8;color:#870027;border-radius:20px;border:2px solid #fff;box-shadow:0 8px 0 #f2a0b7}.future-note b{font-size:clamp(20px,3vw,28px)}.future-note p{margin-top:12px;font-size:clamp(17px,2.5vw,21px);line-height:1.7}
+.gift-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}.gift-nav .pill{font-size:14px}@media(max-width:650px){.gift-nav{gap:8px}.gift-nav .pill{padding:9px 14px}}\n
+.quote-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(950px,100%);margin-top:8px}
+.quote-photo-card{background:#fff6f8;color:#8d0025;padding:12px;border:2px solid white;border-radius:18px;box-shadow:0 8px 0 #850020;transition:transform .25s;animation:cardIn .5s ease}
+.quote-photo-card:hover{transform:translateY(-5px) rotate(-1deg)}
+.quote-photo-card img{width:100%;height:180px;object-fit:contain;object-position:center center;border-radius:12px;background:#ffd7e2}
+.quote-photo-card p{font-size:17px;font-weight:800;line-height:1.55;margin:12px 4px}
+.quote-photo-card b{font-size:13px;color:#c90032}
+@media(max-width:650px){.quote-gallery{grid-template-columns:1fr;width:min(420px,100%)}.quote-photo-card img{height:230px}}
+
+/* DREAMY 3D UPGRADE */
+body{perspective:1200px;background:radial-gradient(circle at 20% 15%,#ff4d83 0,#c90032 42%,#65001c 100%);background-attachment:fixed}
+.hearts-bg{opacity:.20;background-color:transparent;background-image:radial-gradient(circle,#fff 2px,transparent 3px),radial-gradient(circle,#ffb7ce 3px,transparent 4px);background-size:70px 70px,110px 110px;animation:heartDrift 13s linear infinite}
+.page.active{animation:pageFlip .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageFlip{from{opacity:0;transform:rotateX(8deg) translateY(20px) scale(.97);filter:blur(3px)}to{opacity:1;transform:rotateX(0) translateY(0) scale(1);filter:blur(0)}}
+.panel{border:2px solid #fff8fa;border-radius:26px;box-shadow:0 25px 0 #69001d,0 35px 65px #370010aa;transform-style:preserve-3d;animation:floatPanel 5s ease-in-out infinite;}
+@keyframes floatPanel{0%,100%{transform:translateY(0) rotateY(-.5deg)}50%{transform:translateY(-8px) rotateY(.5deg)}}
+.photo-side{background:radial-gradient(circle,#fff 0,#ffe4ed 75%)}
+.photo-heart{filter:drop-shadow(0 18px 14px #a0003544);transform:translateZ(30px)}
+.photo-heart:before{box-shadow:0 0 0 7px #fff,0 0 0 13px #ff9fbb;}
+.right-side{background:linear-gradient(145deg,#ff174f,#a8002c 72%,#6c001e)}
+.pill,.key,.gift,.reaction{transform-style:preserve-3d;transition:transform .22s,box-shadow .22s;}
+.pill{box-shadow:0 6px 0 #73001d,0 12px 22px #4e001b55;border:1px solid #fff9}
+.pill:hover{transform:translateY(-4px) rotateX(8deg);box-shadow:0 10px 0 #73001d,0 18px 24px #4e001b66}
+.gifts{perspective:1000px;gap:20px}
+.gift{border-radius:22px;background:linear-gradient(145deg,#ff4779,#b00031);border:2px solid #ffe7ef;box-shadow:0 9px 0 #76001f,0 16px 25px #4c001b77,inset 0 1px 0 #ffffff77;transform:rotateX(3deg) rotateY(-2deg);position:relative;overflow:hidden}
+.gift:before{content:"";position:absolute;inset:-70% -30%;background:linear-gradient(100deg,transparent 42%,#ffffff45 50%,transparent 58%);transform:translateX(-70%) rotate(10deg);transition:transform .7s}
+.gift:hover{transform:translateY(-10px) rotateX(8deg) rotateY(5deg) scale(1.025);box-shadow:0 15px 0 #76001f,0 25px 30px #4c001b99}
+.gift:hover:before{transform:translateX(70%) rotate(10deg)}
+.paper,.calendar,.reason-card,.quote-card,.future-scene,.future-note,.quote-photo-card{box-shadow:0 12px 0 #7a001f,0 24px 38px #43001477;transform-style:preserve-3d}
+.paper{border-radius:8px 24px 8px 24px;border:1px solid #fff;animation:paperFloat 4s ease-in-out infinite}
+@keyframes paperFloat{0%,100%{transform:rotate(-1deg) translateY(0) rotateX(0)}50%{transform:rotate(1deg) translateY(-6px) rotateX(2deg)}}
+.quote-photo-card{box-shadow:0 8px 0 #850020,0 14px 24px #49001666}
+.quote-photo-card img{object-fit:contain!important;background:linear-gradient(135deg,#ffe2eb,#fff);}
+.memory img{object-fit:contain;background:#fff0f5}
+.final-photo img{object-fit:contain;background:#fff0f5}
+.floating-heart{position:fixed;z-index:5;pointer-events:none;bottom:-50px;animation:rise 8s linear forwards;filter:drop-shadow(0 4px 4px #65001c55)}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg) scale(1.4);opacity:0}}
+.miss-envelope{font-size:100px;filter:drop-shadow(0 14px 9px #63001f66);animation:envelopeBob 2.5s ease-in-out infinite;cursor:pointer;transition:transform .3s}
+@keyframes envelopeBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+.miss-letter{width:min(650px,100%);background:linear-gradient(145deg,#fff8fb,#ffd8e5);color:#8d0025;padding:clamp(24px,5vw,45px);border:3px solid white;border-radius:24px;box-shadow:0 12px 0 #810020,0 25px 40px #48001677;line-height:1.8;font-size:clamp(17px,2.5vw,22px);animation:cardIn .5s ease}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(600px,100%)}
+.quiz-options button{padding:16px;border-radius:18px;background:#fff4f7;color:#98002c;font-weight:800;box-shadow:0 6px 0 #790020;border:2px solid white;min-height:58px}
+.quiz-options button:active{transform:translateY(3px)}
+.big-finale{font-size:clamp(40px,8vw,86px);font-weight:1000;line-height:1.1;text-shadow:0 5px 0 #74001e,0 12px 30px #4b001b;animation:finalPulse 2.4s ease-in-out infinite}
+@keyframes finalPulse{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.04) rotate(1deg)}}
+@media(max-width:650px){.gifts{gap:12px}.gift{transform:none;min-height:140px}.quiz-options{grid-template-columns:1fr}.panel{border-radius:18px}.miss-envelope{font-size:82px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* EXTRA 3D ROMANTIC POLISH — additive only */
+@keyframes giftFloat3D{0%,100%{transform:translateY(0) rotateX(2deg) rotateY(-2deg)}50%{transform:translateY(-7px) rotateX(-2deg) rotateY(2deg)}}
+@keyframes glowSweep3D{0%{transform:translateX(-150%) rotate(18deg)}100%{transform:translateX(150%) rotate(18deg)}}
+@keyframes roseOrbit{0%{transform:rotate(0deg) translateX(5px) rotate(0deg)}100%{transform:rotate(360deg) translateX(5px) rotate(-360deg)}}
+@keyframes quoteFloat3D{0%,100%{transform:perspective(900px) rotateX(0deg) rotateY(-1deg) translateY(0)}50%{transform:perspective(900px) rotateX(2deg) rotateY(1deg) translateY(-5px)}}
+.gift{animation:giftFloat3D 4.5s ease-in-out infinite;transform-style:preserve-3d;will-change:transform}
+.gift:nth-child(2n){animation-delay:-1.2s}.gift:nth-child(3n){animation-delay:-2.4s}
+.gift:after{content:"✨";position:absolute;right:10px;top:8px;font-size:19px;opacity:.75;animation:heartPulse 1.8s ease-in-out infinite;pointer-events:none}
+.quote-card{animation:quoteFloat3D 5s ease-in-out infinite,cardIn .6s ease;transform-style:preserve-3d}
+.quote-photo-card{transform-style:preserve-3d;perspective:700px}
+.quote-photo-card img{transition:transform .45s,filter .45s}
+.quote-photo-card:hover img{transform:translateZ(18px) scale(1.025);filter:saturate(1.12)}
+.pill,.key,.reaction{transform-style:preserve-3d}
+.pill:hover,.reaction:hover{transform:translateY(-3px) rotateX(8deg);box-shadow:0 8px 0 #7c001f,0 12px 18px #4c001b55}
+.gift-page h1{text-shadow:0 2px 0 #ff8eae,0 5px 0 #8d0025,0 12px 24px #4a001a99}
+.quote-gallery .quote-photo-card:nth-child(2){animation-delay:.12s}.quote-gallery .quote-photo-card:nth-child(3){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){.gift,.quote-card,.quote-photo-card,.gift:after{animation:none!important;transition:none!important}}
+
+
+/* ASHU CREDIT + FULL PHOTO VISIBILITY — additive polish only */
+#creatorTag{position:fixed;right:12px;top:12px;bottom:auto;z-index:50;padding:8px 13px;border:1px solid #ffe1e9;border-radius:999px;background:rgba(130,0,35,.92);color:#fff5f8;font-size:12px;letter-spacing:.3px;box-shadow:0 5px 16px #4c001b55;backdrop-filter:blur(6px)}
+#creatorTag strong{color:#fff;font-size:13px}
+/* Images in gifts/cards should fit inside their frame instead of being cut off. */
+.memory img,.final-photo img,.quote-photo-card img{object-fit:contain!important;object-position:center center!important;max-width:100%;}
+.memory{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.memory img{width:100%;height:calc(100% - 18px)!important;min-height:0;flex:1;background:#fff0f5}
+.quote-photo-card img{height:220px!important;width:100%;display:block;object-fit:contain!important;object-position:center center!important;padding:6px;background:linear-gradient(135deg,#ffe2eb,#fff)!important;border-radius:12px}
+.final-photo img{height:100%;width:100%;padding:8px;background:#fff0f5}
+@media(max-width:420px){#creatorTag{font-size:11px;padding:7px 10px;right:8px;bottom:7px}.quote-photo-card img{height:190px!important}}
+
+
+/* Five new gifts: same original red-and-pink theme, with richer interactive scenes. */
+.new-gift-scene{width:min(760px,100%);background:linear-gradient(145deg,#fff8fa,#ffe0e9);color:#98002b;border:3px solid #fff;border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 12px 0 #8d0025,0 22px 40px #52001955;position:relative;overflow:hidden;animation:cardIn .55s ease}
+.new-gift-scene h2{margin:0 0 12px;color:#b00030}.new-gift-scene p{line-height:1.6}.constellation{height:245px;position:relative;border-radius:20px;background:radial-gradient(circle at 50% 40%,#6d275d,#281039 75%);overflow:hidden;margin:18px 0;border:2px solid #f8b9cb}
+.constellation:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffbed4 1px,transparent 1.5px);background-size:29px 31px,47px 43px;background-position:4px 9px,15px 22px;opacity:.8}
+.constellation-star{position:absolute;z-index:2;border:0;background:transparent;color:#fff;font-size:30px;text-shadow:0 0 8px #fff,0 0 22px #ff8db8;animation:starTwinkle 1.7s infinite alternate;filter:drop-shadow(0 0 8px #ff8db8);padding:8px}.constellation-star.found{color:#ffcf61;transform:scale(1.35)}@keyframes starTwinkle{from{opacity:.55;transform:scale(.86)}to{opacity:1;transform:scale(1.13)}}
+.reveal-note{display:none;margin:16px auto 0;padding:18px;border:2px dashed #e8799c;border-radius:18px;background:#fff;color:#92002b;line-height:1.7;animation:cardIn .45s ease}.reveal-note.show{display:block}
+.scratch-wrap{position:relative;width:min(500px,100%);height:190px;margin:18px auto;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px #79002733;border:3px solid white;background:#fff}.scratch-under{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#a0002a;font-weight:900;font-size:clamp(22px,4vw,32px);line-height:1.4;background:radial-gradient(circle,#fff 0,#ffe4ec 70%)}#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.magic-mirror{width:min(430px,100%);height:280px;margin:20px auto;perspective:1000px;cursor:pointer}.mirror-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.magic-mirror.flipped .mirror-inner{transform:rotateY(180deg)}.mirror-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;border:4px solid white;border-radius:26px;backface-visibility:hidden;box-shadow:0 12px 0 #8d0025,0 20px 30px #52001944;padding:22px}.mirror-front{background:linear-gradient(135deg,#f7a9c1,#c90032);color:white}.mirror-back{background:linear-gradient(145deg,#fff,#ffd9e5);color:#9d002d;transform:rotateY(180deg)}.mirror-symbol{font-size:80px;filter:drop-shadow(0 0 12px #fff8)}
+.treasure-field{position:relative;min-height:240px;border-radius:20px;margin:18px 0;background:linear-gradient(145deg,#fff0f5,#ffc5d7);border:2px solid white;overflow:hidden}.hidden-heart{position:absolute;font-size:30px;background:transparent;opacity:.23;filter:blur(.4px);transition:opacity .25s,transform .25s;animation:heartPulse 2s infinite}.hidden-heart:hover,.hidden-heart:focus{opacity:1;filter:none;transform:scale(1.3)}.hidden-heart.found{opacity:1;filter:none;animation:treasurePop .5s ease}.treasure-progress{height:9px;background:#ffd1de;border-radius:10px;overflow:hidden;margin:12px auto;width:min(400px,100%)}.treasure-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5e91,#c90032);transition:width .35s}
+.heartbeat-core{font-size:100px;display:inline-block;filter:drop-shadow(0 0 15px #ff7198);transition:transform .15s}.heartbeat-core.pumping{animation:realHeartbeat .55s infinite}.hold-button{touch-action:none;user-select:none;background:linear-gradient(135deg,#ff5c8b,#c90032);color:white;border:3px solid white;border-radius:50px;padding:16px 25px;font-weight:900;box-shadow:0 7px 0 #8d0025;min-width:220px}.heart-meter{height:14px;width:min(420px,100%);margin:20px auto;background:#ffd0dd;border-radius:20px;overflow:hidden;border:1px solid #fff}.heart-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9fbb,#c90032);transition:width .08s linear}
+@media(max-width:650px){.constellation{height:220px}.new-gift-scene{border-radius:20px}.magic-mirror{height:255px}.treasure-field{min-height:220px}.heartbeat-core{font-size:82px}}
+
+
+/* Five extra gifts — additive only; original red/pink theme stays intact. */
+.love-meter-orb{font-size:clamp(78px,15vw,120px);display:inline-block;filter:drop-shadow(0 0 18px #ff7198);animation:realHeartbeat .9s infinite;margin:5px auto}.love-meter-number{display:flex;align-items:baseline;justify-content:center;gap:9px;color:#a0002a;font-weight:900;font-size:clamp(42px,8vw,70px);text-shadow:0 2px #ffc3d4}.love-meter-number small{font-size:13px;letter-spacing:2px}.love-slider{width:min(460px,100%);accent-color:#c90032;margin:20px auto;display:block;height:24px}.love-meter-text{font-size:18px;font-weight:800;min-height:28px}.bouquet-stage{height:260px;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 50% 15%,#fff,#ffe2ec 72%);border:2px solid #ffc0d2;margin:10px 0}.bouquet-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 65%,#ff9bb933,transparent 55%);animation:heartPulse 2.5s infinite}.bouquet-flowers{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:0 2px;width:90%;min-height:170px;padding-bottom:35px}.bouquet-placeholder{font-size:90px;animation:lockBob 2s infinite}.bouquet-flower{font-size:clamp(42px,8vw,65px);display:inline-block;transform-origin:bottom center;animation:flowerGrow .55s cubic-bezier(.2,.9,.3,1.3) both;filter:drop-shadow(0 3px 3px #9d002d33)}@keyframes flowerGrow{from{opacity:0;transform:translateY(65px) scale(.1) rotate(-25deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(var(--tilt,0deg))}}.bouquet-wrap{position:absolute;z-index:3;bottom:3px;font-size:42px;filter:drop-shadow(0 3px 3px #9d002d44)}.bouquet-buttons{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:14px 0}.message-bottle{position:relative;width:210px;height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;margin:8px auto 18px;background:linear-gradient(160deg,#ffffff66,#ffd9e588);border:2px solid #f6a5bd;border-radius:42% 42% 24% 24%;box-shadow:inset 0 0 22px #fff,0 12px 0 #f2a0b7,0 20px 30px #6c002133;animation:bottleFloat 3s ease-in-out infinite;overflow:hidden}.message-bottle:before{content:"";position:absolute;top:-4px;width:52px;height:38px;background:linear-gradient(90deg,#a0002a,#ff7398,#a0002a);border:3px solid #fff;border-radius:10px}.bottle-emoji{font-size:85px;filter:drop-shadow(0 6px 5px #79002733);margin-top:20px}.bottle-label{font-weight:900;font-size:13px;color:#9c002d;background:#fff9;padding:6px 12px;border-radius:15px}.bottle-tap{font-size:12px;color:#9c002d}@keyframes bottleFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}.bottle-spark{position:absolute;top:38px;color:#fff;font-size:22px;letter-spacing:10px;text-shadow:0 0 8px #ff4f8b}.bottle-letter{display:none;background:repeating-linear-gradient(#fff9e9,#fff9e9 31px,#f7d9df 32px);border:2px solid #fff;border-radius:8px;padding:24px 20px;width:min(490px,100%);margin:10px auto;color:#8b1234;box-shadow:0 8px 0 #f2a0b7;animation:cardIn .5s ease;line-height:1.8}.bottle-letter.show{display:block}.letter-seal{font-size:36px}.bottle-letter p{font-size:clamp(19px,3vw,25px);font-family:Georgia,serif;font-weight:bold;margin:12px 0}.mood-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mood-option{display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px 5px;border-radius:18px;background:linear-gradient(145deg,#fff,#ffe1ea);border:2px solid #f4afc2;color:#9c002d;font-size:34px;box-shadow:0 5px 0 #f1a1b8;transition:transform .2s}.mood-option span{font-size:13px;font-weight:800}.mood-option:active{transform:scale(.94)}.mood-response{min-height:75px;margin:20px auto 6px;font-size:clamp(18px,3vw,24px);line-height:1.65;font-weight:800;color:#9c002d}.mood-hug{font-size:72px;filter:drop-shadow(0 0 12px #ff8ab0);animation:heartPulse 2s infinite}.date-wheel-wrap{position:relative;width:220px;height:220px;margin:12px auto 22px;display:grid;place-items:center}.date-wheel{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;font-size:62px;background:conic-gradient(#ffd1df 0 45deg,#ff8bb0 45deg 90deg,#fff0f5 90deg 135deg,#f9b2c8 135deg 180deg,#ffd1df 180deg 225deg,#ff8bb0 225deg 270deg,#fff0f5 270deg 315deg,#f9b2c8 315deg);border:7px solid #fff;box-shadow:0 0 0 4px #e986a6,0 12px 24px #85002033;transition:transform 3.2s cubic-bezier(.12,.7,.1,1);position:relative}.date-wheel:after{content:"💗";position:absolute;background:#fff;border:3px solid #ffc0d2;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-size:25px;box-shadow:0 3px 8px #8d002533}.date-wheel-pointer{position:absolute;z-index:2;top:-4px;left:calc(50% - 12px);color:#c90032;font-size:25px;text-shadow:0 2px white}.date-idea-result{min-height:62px;font-size:clamp(19px,3vw,26px);font-weight:900;line-height:1.5;color:#a0002a;margin:12px auto}.date-wheel.spinning{filter:drop-shadow(0 0 14px #ff85a9)}
+@media(max-width:650px){.bouquet-stage{height:230px}.mood-options{gap:8px}.mood-option{font-size:29px;padding:12px 3px}.mood-option span{font-size:11px}.date-wheel-wrap{transform:scale(.9);margin-bottom:10px}}
+
+
+/* Distinctive interactive experiences for Gifts 16–19; retain the original red/pink theme. */
+.portal-scene,.canvas-scene,.lantern-scene,.adventure-scene{isolation:isolate}
+.portal-scene{background:radial-gradient(circle at 50% 36%,#4b1657,#190b2f 68%,#30051d);color:#fff;border-color:#ffc2d6;min-height:480px}.portal-scene h2{color:#a0002a}.portal-stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffb5d1 1px,transparent 1.5px);background-size:29px 31px,53px 49px;background-position:0 0,17px 12px;animation:portalStarDrift 18s linear infinite;opacity:.75}@keyframes portalStarDrift{to{background-position:180px 210px,-130px 190px}}
+.heart-portal{position:relative;width:min(270px,68vw);height:min(270px,68vw);margin:18px auto 12px;display:grid;place-items:center;perspective:800px;transition:transform .8s}.heart-portal.opened{transform:scale(1.08)}.portal-ring{position:absolute;inset:8%;border:3px solid #ff83b4;border-radius:50%;box-shadow:0 0 15px #ff4e91,inset 0 0 18px #ff4e9188}.ring-one{animation:portalSpin 7s linear infinite}.ring-two{inset:18%;border-style:dashed;border-color:#ffd7e6;animation:portalSpin 11s linear infinite reverse}.ring-three{inset:28%;border-width:2px;border-color:#bc8aff;animation:portalSpin 5s linear infinite}@keyframes portalSpin{to{transform:rotate(360deg)}}.portal-core{width:43%;height:43%;display:grid;place-items:center;font-size:clamp(48px,10vw,72px);border-radius:50%;background:radial-gradient(circle,#fff 0,#ff83b4 28%,#a70055 70%);box-shadow:0 0 25px #ff5d9e,0 0 65px #a946ff88;animation:realHeartbeat 1.2s infinite}.portal-caption{color:#ffe0eb;font-weight:800;letter-spacing:.4px}.portal-reveal{display:none}.portal-reveal.show{display:block;animation:portalAppear .9s cubic-bezier(.2,.9,.2,1)}@keyframes portalAppear{from{opacity:0;transform:translateY(35px) scale(.75);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}.portal-card{width:min(540px,100%);margin:18px auto 4px;padding:24px;border:1px solid #ffb3d0;border-radius:24px;background:linear-gradient(145deg,#fff,#ffe3ed);color:#8c0030;box-shadow:0 0 35px #ff6ca766}.portal-card>span{font-size:42px}.portal-card h2{font-size:clamp(23px,4vw,32px)}.portal-card p{line-height:1.8;font-size:17px}.portal-card small{font-weight:900}
+.canvas-scene{background:linear-gradient(145deg,#fff9fc,#ffe0eb)}.canvas-toolbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:12px}.paint-swatch{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:linear-gradient(145deg,#fff,#ffe4ee);box-shadow:0 4px 0 #ed9db7;font-size:22px;transition:transform .2s}.paint-swatch.active{outline:3px solid #ba0036;transform:translateY(-3px) scale(1.08)}.canvas-clear{padding:10px 14px}.love-canvas-frame{position:relative;border:5px solid #fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 0 #f0a1b9,0 15px 25px #8d002522;background:radial-gradient(circle at 50% 50%,#fff,#fff0f6);height:300px;touch-action:none}.love-canvas-frame canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.canvas-watermark{position:absolute;right:10px;bottom:8px;color:#a0002a77;font-size:11px;font-weight:800;pointer-events:none}.canvas-tip{font-size:14px;color:#a0002a}.canvas-scene .reveal-note{background:#fff}
+.lantern-scene{background:linear-gradient(180deg,#20113f,#4c225f 58%,#a43e6e);color:#fff;border-color:#ffcada}.lantern-scene h2{color:#fff}.lantern-sky{height:300px;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 80% 15%,#fff7c5 0 2px,transparent 3px),radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 60% 60%,#ffc4e0 0 1px,transparent 2px),linear-gradient(180deg,#17102f,#55265f);background-size:auto,auto,auto,100% 100%;border:1px solid #ffb8d1;box-shadow:inset 0 0 35px #ff80b444}.lantern-moon{position:absolute;top:10px;right:20px;font-size:35px;filter:drop-shadow(0 0 14px #fff4b0)}.love-lantern{position:absolute;display:flex;flex-direction:column;align-items:center;background:transparent;border:0;color:#ffe9f2;filter:drop-shadow(0 0 5px #ff8aaf);transition:transform .5s,filter .5s;animation:lanternBob 2.8s ease-in-out infinite;touch-action:manipulation}.love-lantern:nth-of-type(2){left:7%;top:34%}.love-lantern:nth-of-type(3){left:27%;top:58%;animation-delay:.3s}.love-lantern:nth-of-type(4){left:45%;top:26%;animation-delay:.7s}.love-lantern:nth-of-type(5){left:64%;top:55%;animation-delay:1s}.love-lantern:nth-of-type(6){left:79%;top:30%;animation-delay:1.4s}.love-lantern span{font-size:43px;filter:grayscale(.8);transition:filter .4s,transform .4s}.love-lantern small{font-size:10px;font-weight:900;opacity:.8}.love-lantern.lit span{filter:drop-shadow(0 0 13px #ffb42e) saturate(1.5);transform:scale(1.2)}.love-lantern.lit{filter:drop-shadow(0 0 17px #ffcf6c)}@keyframes lanternBob{50%{translate:0 -9px}}.lantern-sky.released .love-lantern{animation:lanternRise 3.4s ease-in forwards}@keyframes lanternRise{to{transform:translateY(-380px) scale(.45);opacity:0}}.lantern-wish{min-height:52px;color:#ffe7f0;font-weight:800;font-size:17px;line-height:1.6}.lantern-progress,.adventure-progress{height:10px;border-radius:10px;overflow:hidden;background:#ffd3e0;margin:13px auto;width:min(430px,100%)}.lantern-progress span,.adventure-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff8cba,#ffe7a0);transition:width .45s}.lantern-scene button:disabled{opacity:.5;filter:grayscale(.5)}.lantern-scene .reveal-note{background:#fff3f8;color:#87002b}
+.adventure-scene{background:linear-gradient(145deg,#fff9fc,#f4e3ff 55%,#ffe3ed)}.adventure-sky{height:180px;position:relative;display:grid;place-items:center;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#733d88,#28143f 75%);color:white}.adventure-sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd6ec 1px,transparent 1.5px);background-size:31px 35px,47px 43px;opacity:.8}.adventure-title{z-index:2;font-size:clamp(20px,4vw,29px);font-weight:900;text-shadow:0 0 15px #ff8ac4}.adventure-orb{position:absolute;font-size:34px;animation:adventureFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffb2d2)}.orb-pink{left:10%;top:25%}.orb-purple{right:15%;top:20%;animation-delay:.8s}.orb-gold{left:48%;bottom:12%;animation-delay:1.4s}@keyframes adventureFloat{50%{transform:translateY(-13px) rotate(12deg)}}.adventure-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.adventure-path{min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border:2px solid #f2b3ce;border-radius:18px;background:linear-gradient(145deg,#fff,#ffe4ef);color:#97002b;box-shadow:0 5px 0 #e9a0bb;transition:transform .25s,box-shadow .25s}.adventure-path span{font-size:34px}.adventure-path b{font-size:14px}.adventure-path small{font-size:11px}.adventure-path.chosen{transform:translateY(-5px);border-color:#b90043;box-shadow:0 0 0 3px #ffc6da,0 8px 18px #bd155044;background:linear-gradient(145deg,#fff,#ffc9dd)}.adventure-path:disabled{opacity:.78}.adventure-message{min-height:72px;display:grid;place-items:center;padding:12px;color:#8f0030;font-size:clamp(16px,3vw,20px);font-weight:800;line-height:1.65}.adventure-crown{font-size:52px;animation:realHeartbeat 1.2s infinite}.adventure-scene .reveal-note{background:#fff}.adventure-scene .reveal-note h2{margin-top:5px}
+@media(max-width:520px){.portal-scene{padding:16px}.love-canvas-frame{height:250px}.lantern-sky{height:270px}.love-lantern span{font-size:36px}.adventure-paths{gap:6px}.adventure-path{min-height:118px}.adventure-path span{font-size:28px}.adventure-path b{font-size:12px}.adventure-path small{font-size:10px}}
+
+
+/* Performance-only safeguard: pause decorative motion in background tabs. */
+body.tab-hidden *, body.tab-hidden *::before, body.tab-hidden *::after { animation-play-state: paused !important; }
+
+/* Keep the gift page taller than its contents and let the main document scroll. */
+#gifts.page.active{align-items:initial;justify-content:initial;overflow:visible;height:auto;min-height:100vh;min-height:100svh;}
+#gifts .gift-page{flex-shrink:0;min-height:0;height:auto;overflow:visible;padding-bottom:36px;}
+#gifts .gifts{flex-shrink:0;align-content:start;grid-auto-flow:row;}
+
+
+/* Small performance + visibility tune: same theme, slightly larger/brighter background accents */
+.hearts-bg{opacity:.29!important;background-image:radial-gradient(circle,#fff 3px,transparent 4px),radial-gradient(circle,#ff9fbe 4px,transparent 5px)!important;background-size:76px 76px,116px 116px!important;}
+.day.today{outline:3px solid #ff7da7;box-shadow:0 0 0 4px #ffc4d5,0 0 18px #ff4d8b;transform:scale(1.04)}
+.day.empty{border-color:transparent;background:transparent;box-shadow:none}
+/* Keep the original motion style, but reduce continuous compositor work on phones. */
+.gift{animation-duration:6.5s!important;will-change:auto!important}
+.gift:after{animation-duration:2.8s!important}
+@media(max-width:650px){.floating-heart{filter:none}.gift{animation-duration:7s!important}.hearts-bg{opacity:.27!important}}
+
+
+/* Gift grid stability fix: avoid per-card GPU transform animations that can make rows disappear on some Android browsers. */
+#gifts.page.active{display:block!important;position:relative;overflow:visible!important;height:auto!important;min-height:100svh;transform:none!important;filter:none!important;}
+#gifts .gift-page{display:flex;flex-direction:column;align-items:center;width:min(1000px,100%);margin:0 auto;padding:18px 0 32px;gap:25px;overflow:visible;}
+#gifts .gifts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:auto;align-content:start;align-items:stretch;gap:12px;width:min(760px,100%);height:auto;overflow:visible;}
+#gifts .gift{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;transform:none!important;animation:none!important;filter:none!important;will-change:auto!important;backface-visibility:visible!important;min-height:145px;height:auto;}
+#gifts .gift:before{pointer-events:none;}
+@media(max-width:650px){#gifts.page.active{padding:10px 10px 34px!important;}#gifts .gifts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}#gifts .gift{min-height:145px;padding:14px 5px;height:auto;} }
+@media(hover:hover) and (min-width:651px){#gifts .gift:hover{transform:translateY(-4px)!important;}}
+
+
+/* Ashu creator badge: top-right with a gentle hover shimmer */
+#creatorTag{
+  position:fixed!important;top:12px!important;right:12px!important;bottom:auto!important;
+  z-index:9999!important;cursor:default;transform-origin:top right;
+  animation:ashuTagFloat 3.4s ease-in-out infinite;
+  transition:background .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+#creatorTag:hover{
+  animation:ashuTagHover .65s ease-in-out infinite alternate;
+  background:linear-gradient(120deg,rgba(130,0,35,.97),rgba(220,0,65,.97))!important;
+  box-shadow:0 0 0 3px #ffc0d455,0 8px 25px #ff4d8b88!important;
+}
+@keyframes ashuTagFloat{
+  0%,100%{transform:translateY(0);box-shadow:0 5px 16px #4c001b55}
+  50%{transform:translateY(-3px);box-shadow:0 8px 22px #ff4d8b55}
+}
+@keyframes ashuTagHover{
+  from{transform:translateY(-2px) scale(1.02) rotate(-1deg)}
+  to{transform:translateY(-5px) scale(1.06) rotate(1deg)}
+}
+@media(max-width:420px){
+  #creatorTag{top:8px!important;right:8px!important;bottom:auto!important;font-size:11px;padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){#creatorTag,#creatorTag:hover{animation:none!important}}
+
+/* Final targeted fixes only: continuous Ashu-tag animation and stable gift scrolling. */
+#creatorTag{animation:ashuTagFloat 3.4s ease-in-out infinite!important;will-change:transform;}
+#creatorTag:hover{animation:ashuTagFloat 3.4s ease-in-out infinite!important;background:linear-gradient(120deg,rgba(130,0,35,.97),rgba(220,0,65,.97))!important;box-shadow:0 0 0 3px #ffc0d455,0 8px 25px #ff4d8b88!important;}
+#gifts.page.active{animation:none!important;transform:none!important;filter:none!important;}
+#gifts .gift{animation:none!important;transform:none!important;}
+@media(hover:hover) and (min-width:651px){#gifts .gift:hover{transform:translateY(-4px)!important;}}
+@media(max-width:650px){#gifts .gift,#gifts .gift:hover{transform:none!important;animation:none!important;}}
+
+
+/* FINAL FIX: continuously glowing Ashu tag + stable gift grid on mobile */
+@keyframes ashuTagShimmer {
+  0%,100% { box-shadow:0 0 0 1px #ffc0d433, 0 0 8px #ff4d8b66; filter:brightness(1); }
+  50% { box-shadow:0 0 0 3px #ffc0d488, 0 0 22px #ff4d8bcc, 0 0 34px #ff8eb066; filter:brightness(1.18); }
+}
+#creatorTag, #creatorTag:hover {
+  position:fixed!important; top:8px!important; right:8px!important; bottom:auto!important;
+  z-index:99999!important; animation:ashuTagShimmer 1.8s ease-in-out infinite!important;
+  transform:none!important; will-change:filter,box-shadow;
+}
+#creatorTag strong { text-shadow:0 0 7px #fff, 0 0 12px #ff9fbe; }
+#gifts.page.active {
+  display:block!important; position:relative!important; height:auto!important;
+  min-height:100svh!important; overflow:visible!important;
+  transform:none!important; filter:none!important; contain:none!important;
+}
+#gifts .gift-page {
+  display:flex!important; position:relative!important; width:min(1000px,100%)!important;
+  height:auto!important; min-height:0!important; overflow:visible!important;
+  margin:0 auto!important; padding:18px 0 36px!important; gap:22px!important;
+}
+#gifts .gifts {
+  display:grid!important; position:relative!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important; grid-auto-rows:minmax(145px,auto)!important;
+  align-content:start!important; align-items:stretch!important; justify-content:stretch!important;
+  gap:12px!important; width:min(760px,100%)!important; height:auto!important;
+  min-height:0!important; margin:0 auto!important; padding:0!important;
+  overflow:visible!important; transform:none!important;
+}
+#gifts .gift {
+  display:flex!important; position:relative!important; inset:auto!important;
+  grid-row:auto!important; grid-column:auto!important; align-self:stretch!important;
+  width:100%!important; min-width:0!important; min-height:145px!important; height:100%!important;
+  margin:0!important; visibility:visible!important; opacity:1!important;
+  transform:none!important; animation:none!important; filter:none!important;
+  contain:none!important; backface-visibility:visible!important;
+}
+#gifts .gift:before { pointer-events:none!important; }
+@media(max-width:650px) {
+  #creatorTag { max-width:calc(100vw - 16px); }
+  #gifts.page.active { padding:8px 8px 40px!important; }
+  #gifts .gift-page { padding-top:18px!important; gap:20px!important; }
+  #gifts .gifts { grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:10px!important; }
+  #gifts .gift { min-height:145px!important; height:100%!important; padding:14px 5px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #creatorTag, #creatorTag:hover { animation:none!important; }
+}
+
+</style>
+</head>
+<body>
+<div class="hearts-bg"></div>
+<div id="creatorTag" aria-label="Website made with love by Ashu">Made with ❤️ by <strong>Ashu</strong></div>
+
+<section class="page" id="wrong">
+ <div class="gift-page"><div class="cute">🐻‍❄️ 💗 🐻</div><h2>How dare you click NO!</h2><p>Hehe… try again, my love 😌</p><button class="pill" onclick="go('ask')">TRY AGAIN</button></div>
+</section>
+
+<section class="page active" id="ask">
+ <div class="panel">
+  <div class="photo-side"><div class="photo-heart"><img src="https://iili.io/nMY5nZg.md.jpg" alt="Us" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;photo-placeholder&quot;>♥</div>'"></div></div>
+  <div class="right-side"><div class="cute">🐻‍❄️ 🐻</div><h2>I have a little surprise for you.</h2><p class="sub">Wanna see it? 💌</p><div style="display:flex;gap:14px"><button class="pill" onclick="playBackgroundSong();go('gifts')">YES 😍</button><button class="pill" id="noBtn" onclick="playBackgroundSong();go('wrong')">NO 🙈</button></div></div>
+ </div>
+</section>
+
+<section class="page" id="gifts">
+ <div class="gift-page"><div class="kicker">Made with love, just for you</div><h1>Select any gift 🎁</h1><p class="sub">Every little box has a piece of my heart.</p>
+  <div class="gifts">
+   <button class="gift" onclick="go('letter')"><span class="emoji">🎁</span><b>Gift-1</b><small>A little letter 💌</small></button>
+   <button class="gift" onclick="go('calendar')"><span class="emoji">🎁</span><b>Gift-2</b><small>Our special day 📅</small></button>
+   <button class="gift" onclick="go('reasons')"><span class="emoji">🎁</span><b>Gift-3</b><small>Why I love you ❤️</small></button>
+  
+   <button class="gift" onclick="go('quotes')"><span class="emoji">💌</span><b>Gift-4</b><small>मराठी प्रेमाच्या ओळी</small></button>
+   <button class="gift" onclick="go('future')"><span class="emoji">🏡</span><b>Gift-5</b><small>आपली उद्याची गोष्ट</small></button>
+   <button class="gift" onclick="go('miss')"><span class="emoji">💌</span><b>Gift-6</b><small>माझी आठवण आली तर…</small></button>
+   <button class="gift" onclick="go('song')"><span class="emoji">🎶</span><b>Gift-7</b><small>आपलं प्रेमगीत</small></button>
+   <button class="gift" onclick="go('quiz')"><span class="emoji">💘</span><b>Gift-8</b><small>आपली Love Quiz</small></button>
+   <button class="gift" onclick="go('finale')"><span class="emoji">💎</span><b>Gift-9</b><small>शेवटचं खास सरप्राइज</small></button>
+   <button class="gift" onclick="go('photoquotes')"><span class="emoji">📸💌</span><b>Gift-10</b><small>फोटोसोबत खास मराठी ओळी 💗</small></button>
+   <button class="gift" onclick="go('constellation')"><span class="emoji">🌌</span><b>Gift-11</b><small>आपल्या प्रेमाची तारकावली ✨</small></button>
+   <button class="gift" onclick="go('scratchlove');initScratch()"><span class="emoji">🎟️</span><b>Gift-12</b><small>खरवडून पाहा, आत काय आहे? 💌</small></button>
+   <button class="gift" onclick="go('lovemirror')"><span class="emoji">🪞</span><b>Gift-13</b><small>अनिशूचा जादुई आरसा 💗</small></button>
+   <button class="gift" onclick="go('treasure')"><span class="emoji">🗝️</span><b>Gift-14</b><small>लपलेला प्रेमाचा खजिना 🔎</small></button>
+   <button class="gift" onclick="go('heartbeat')"><span class="emoji">💓</span><b>Gift-15</b><small>आपल्या प्रेमाची धडधड ❤️</small></button>
+   <button class="gift" onclick="go('heartportal')"><span class="emoji">🌀</span><b>Gift-16</b><small>A Portal to My Heart 💗</small></button>
+   <button class="gift" onclick="go('lovecanvas');setupLoveCanvas()"><span class="emoji">🎨</span><b>Gift-17</b><small>Paint Our Love Story ✨</small></button>
+   <button class="gift" onclick="go('lanternlove')"><span class="emoji">🏮</span><b>Gift-18</b><small>Release Our Love Lanterns 🌙</small></button>
+   <button class="gift" onclick="go('loveadventure')"><span class="emoji">🗺️</span><b>Gift-19</b><small>Choose Your Love Adventure 🔮</small></button>
+   <button class="gift" onclick="go('dateidea')"><span class="emoji">🎡</span><b>Gift-20</b><small>आपल्या Dream Date ची जादू ✨</small></button>
+  </div><button class="back" onclick="go('ask')">← Back to surprise</button>
+ </div>
+</section>
+
+<section class="page" id="letter">
+ <div class="gift-page"><div class="kicker">A letter from my heart</div><div class="paper"><h2>My dearest Anishu,</h2><p id="letterText">You make ordinary days feel special and every little moment worth remembering.
+Thank you for being my happiness, my peace, and my favourite person.
+No matter how far apart we are, you always have a home in my heart.
+
+Forever yours,
+Ashu ❤️</p></div><div class="memory-strip">
+  <div class="memory"><img src="https://iili.io/nMYO657.md.jpg" alt="Memory 1" onerror="this.style.opacity='.2'"><span>Our memory ♥</span></div>
+  <div class="memory"><img src="https://iili.io/nMYOibe.md.jpg" alt="Memory 2" onerror="this.style.opacity='.2'"><span>My favourite</span></div>
+  <div class="memory"><img src="https://iili.io/nMYOgg2.md.jpg" alt="Memory 3" onerror="this.style.opacity='.2'"><span>Us, always</span></div>
+ </div><button class="pill" onclick="go('gifts')">Back to gifts</button><div class="gift-nav">
+  <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+  <button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+ </div></div>
+</section>
+
+<section class="page" id="calendar">
+ <div class="gift-page"><div class="kicker">Our story, our date</div><div class="calendar"><h2>The Day It Became Us 💗</h2><p id="currentMonthLabel" style="font-weight:900;font-size:clamp(18px,4vw,24px);margin:0 0 10px;color:#c90032"></p><p style="margin-bottom:14px">A day I will always keep close to my heart.</p><div class="days" id="days"></div><p id="todayDateLabel" style="margin-top:14px;font-weight:900;color:#b00030"></p></div><p class="sub">The best date is any day spent with you.</p><button class="pill" onclick="go('gifts')">Back to gifts</button><div class="gift-nav">
+  <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+  <button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+ </div></div>
+</section>
+
+<section class="page" id="quotes">
+ <div class="gift-page quote-page">
+  <div class="kicker">माझ्या मनातलं… फक्त तुझ्यासाठी ❤️</div>
+  <h1>माझ्या Anishu साठी प्रेमाच्या ओळी 💌</h1>
+  <div class="quote-card"><div class="quote-mark">“</div>
+   <p id="quoteText">तू सोबत असलीस की आयुष्य सुंदर वाटतं,<br>तुझ्या एका हसण्यात माझं पूर्ण जग सामावतं. ❤️</p>
+   <div class="quote-sign">— तुझाच Ashu 💗</div>
+   <button class="pill" onclick="nextQuote()">आणखी एक खास ओळ ✨</button>
+  </div>
+  
+  <div class="quote-gallery">
+   <div class="quote-photo-card"><img src="https://iili.io/nMYO4JS.md.jpg" alt="आपला फोटो" onerror="this.style.display='none'"><p>“तुझ्या सोबतचा प्रत्येक क्षण माझ्यासाठी आठवण नाही, तर आयुष्यभर जपायची भेट आहे.” ❤️</p><b>— तुझाच Ashu</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYOydB.md.jpg" alt="आपली आठवण" onerror="this.style.display='none'"><p>“तू हसलीस की माझ्या जगातला प्रत्येक कोपरा उजळून निघतो.” 🌸</p><b>— फक्त तुझ्यासाठी, Anishu</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYPIcu.md.jpg" alt="खास आठवण" onerror="this.style.display='none'"><p>“हजार लोकांमध्येही माझं मन ज्या व्यक्तीला शोधतं, ती फक्त तू आहेस.” 💗</p><b>— तुझा Ashu</b></div>
+  </div>
+
+  <div class="quote-chips"><span>🥹 मनापासून</span><span>💗 फक्त तुझ्यासाठी</span><span>♾️ कायमचं प्रेम</span></div>
+  <button class="back" onclick="go('gifts')">← परत गिफ्ट्सकडे</button>
+ <div class="gift-nav">
+  <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+  <button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+ </div></div>
+</section>
+<section class="page" id="future">
+ <div class="gift-page future-page">
+  <div class="kicker">एक छोटंसं स्वप्न… आपलं दोघांचं 🏡</div>
+  <h1>आपली उद्याची गोष्ट ❤️</h1>
+  <div class="future-scene"><div class="moon">🌙</div><div class="stars">✦　·　✧　·　✦</div><div class="house">🏡</div><div class="couple-emoji">🧑🏻‍❤️‍💋‍🧑🏻</div><div class="ground"></div></div>
+  <div class="future-note"><b>माझं एकच स्वप्न आहे, Anishu…</b><p>आज तुझ्यासोबत हसायचं, उद्या तुझ्यासोबत जगायचं, आणि प्रत्येक उद्या पुन्हा तुलाच निवडायचं. कितीही दिवस बदलले तरी माझ्या मनातली तुझी जागा कधीच बदलणार नाही. 🥹❤️</p></div>
+  <button class="pill" onclick="go('gifts')">परत गिफ्ट्सकडे 💝</button>
+ <div class="gift-nav">
+  <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+  <button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+ </div></div>
+</section>
+<section class="page" id="reasons">
+ <div class="gift-page">
+  <div class="kicker">फक्त माझ्या Anishu साठी 💌</div>
+  <h1 style="font-size:clamp(34px,6vw,62px)">२१ कारणं… <br>आणि प्रेम मात्र अनंत! ❤️</h1>
+  <p class="sub">प्रत्येक कार्ड उघडताना एक गोष्ट लक्षात ठेव — तू माझ्यासाठी किती खास आहेस. 🥹</p>
+  <div class="reason-progress"><div id="reasonProgress"></div></div>
+  <div class="reason-card">
+   <div class="reason-number" id="reasonNumber">REASON 01 / 21</div>
+   <div class="reason-text" id="reason">तुझं हसू दिसलं की माझा पूर्ण दिवस सुंदर होतो. 🥹❤️</div>
+   <div style="font-size:34px" id="reasonEmoji">🥹💗✨</div>
+   <div class="reaction-row">
+    <button class="reaction" onclick="react('🥹','अगं वेडाबाई, तुला रडवायचं नाही… फक्त हसवायचं आहे! ❤️')">🥹 Emotional</button>
+    <button class="reaction" onclick="react('😍','अशीच लाजत रहा… तू खूप गोड दिसतेस! 😘')">😍 Blush</button>
+    <button class="reaction" onclick="react('🫂','एक घट्ट मिठी फक्त तुझ्यासाठी! 🫂❤️')">🫂 Hug</button>
+    <button class="reaction" onclick="react('😘','एक गोड पप्पी तुझ्या नावाची! 😘💋')">😘 Kiss</button>
+   </div>
+  </div>
+  <div class="reaction-note" id="reactionNote">तुझी reaction निवड ना, Anishu! 💞</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+   <button class="pill" onclick="prevReason()">← मागचं</button>
+   <button class="pill" onclick="nextReason()">पुढचं कारण 💖 →</button>
+   <button class="pill" onclick="showAllReasons()">सगळी २१ कारणं ✨</button>
+  </div>
+  <div id="allReasons" style="display:none;width:min(820px,100%);text-align:left;background:#fff5f7;color:#8d0025;border-radius:20px;padding:22px;line-height:1.8;box-shadow:0 10px 0 #850020"></div>
+  <button class="back" onclick="go('gifts')">← परत गिफ्ट्सकडे</button>
+ <div class="gift-nav">
+  <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+  <button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+ </div></div>
+</section>
+
+
+<section class="page" id="miss"><div class="gift-page">
+ <div class="kicker">जेव्हा माझी आठवण येईल… 💌</div><h1>Open when you miss me 🥹</h1>
+ <div class="miss-envelope" role="button" tabindex="0" onclick="openMissLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMissLetter()}">💌</div>
+ <p class="sub">या लिफाफ्यावर टॅप कर… आत फक्त तुझ्यासाठी काही शब्द आहेत. ❤️</p>
+ <div class="miss-letter" id="missLetter" hidden>अगं माझ्या Anishu… 🥹❤️<br><br>मी जवळ नसलो तरी माझं मन नेहमी तुझ्याजवळच असतं. कधी माझी आठवण आली, मन उदास झालं किंवा फक्त कुणीतरी जवळ असावं असं वाटलं, तर डोळे बंद करून आठव—या जगात एक जण आहे जो तुझ्या हसण्याला खूप जपतो. तुझा आनंद माझ्यासाठी महत्त्वाचा आहे. स्वतःची काळजी घे, हसत राहा… आणि लक्षात ठेव, तू खूप, खूप खास आहेस. 🫂💗<br><br><b>तुझाच, Ashu ♾️</b></div>
+ <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button><button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+</div></section>
+<section class="page" id="song"><div class="gift-page">
+ <div class="kicker">आपल्या दोघांसाठी एक गाणं 🎶</div><h1>Our Love Song ❤️</h1><div class="quote-card" style="max-width:650px">
+ <div style="font-size:86px;animation:heartPulse 1.5s infinite">🎧💗</div><h2 style="margin:14px 0">हे गाणं ऐकताना मला आठव…</h2><p style="font-size:22px">प्रत्येक सुरात तुझी आठवण, प्रत्येक शब्दात माझं प्रेम. 🥹</p>
+ <button class="pill" onclick="playSong()">▶️ गाणं ऐकूया</button><button class="pill" onclick="pauseSong()">⏸️ थांबव</button><p class="tiny" id="songMsg">तुझी MP3/audio link टाकली की गाणं इथे वाजेल.</p>
+ </div><button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button><button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+</div></section>
+<section class="page" id="quiz"><div class="gift-page">
+ <div class="kicker">फक्त आपल्याला माहीत असलेली गोष्ट 💞</div><h1>Anishu ची Love Quiz 💘</h1><div class="quote-card" style="max-width:650px">
+ <div class="reason-number" id="quizCount">QUESTION 1 / 3</div><h2 id="quizQuestion" style="margin:20px 0">Ashu चं favourite person कोण? 😏</h2>
+ <div class="quiz-options" id="quizOptions"></div><p id="quizFeedback" aria-live="polite" style="margin-top:20px;font-weight:900"></p>
+ <button class="pill" id="quizNext" onclick="nextQuiz()" style="margin-top:15px" hidden>पुढचा प्रश्न 💗</button>
+ </div><button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button><button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button>
+</div></section>
+<section class="page" id="finale"><div class="gift-page">
+ <div class="kicker">सगळ्या गिफ्ट्सच्या शेवटी… एकच सत्य ❤️</div><div style="font-size:76px;animation:heartPulse 1.4s infinite">💍💗✨</div>
+ <div class="big-finale">I LOVE YOU,<br>ANISHU ❤️</div><h2>माझी favourite person… माझी Anishu. 🥹</h2>
+ <div class="miss-letter">तुझ्यासोबतचे क्षण, तुझं हसू, तुझा आवाज आणि तुझी साथ—या सगळ्यांची किंमत शब्दांत सांगता येणार नाही. मी perfect नसेन, पण तुझ्यावरचं प्रेम मनापासून आहे. प्रत्येक नव्या दिवशी तुला पुन्हा निवडायचं आहे. आज, उद्या आणि शक्य तितक्या सुंदर उद्यांमध्ये… फक्त तू. ♾️💖<br><br><b>Forever yours, Ashu 💌</b></div>
+ <button class="pill" onclick="burstHearts();burstHearts()">💥 More love!</button><button class="pill" onclick="go('gifts')">🎁 पुन्हा गिफ्ट्स पाहा</button>
+</div></section>
+
+
+<section class="page" id="photoquotes">
+ <div class="gift-page quote-page">
+  <div class="kicker">एक नवीन गिफ्ट — फक्त माझ्या Anishu साठी 💗</div>
+  <h1>आपले फोटो, माझ्या मनातल्या ओळी 📸❤️</h1>
+  <p class="sub">प्रत्येक फोटोसोबत एक भावना… आणि प्रत्येक भावना फक्त तुझ्यासाठी. 🥹</p>
+  <div class="quote-gallery">
+   <div class="quote-photo-card"><img src="https://iili.io/nMY5nZg.md.jpg" alt="आपला खास फोटो" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तुझ्या सोबतचा प्रत्येक क्षण माझ्यासाठी आयुष्यभर जपायची भेट आहे.” ❤️</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYO657.md.jpg" alt="तुझं गोड हसू" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तू हसलीस की माझ्या जगातला प्रत्येक कोपरा उजळतो.” 🌸</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYOibe.md.jpg" alt="माझी आवडती व्यक्ती" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“हजार लोकांमध्येही माझं मन तुलाच शोधतं.” 💗</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYOgg2.md.jpg" alt="आपली आठवण" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तुझा हात हातात असला की प्रत्येक वाट सुंदर वाटते.” 🫶</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYO4JS.md.jpg" alt="फक्त तू आणि मी" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तुझ्या डोळ्यांत मला माझं सुंदर उद्याचं स्वप्न दिसतं.” ✨</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYOydB.md.jpg" alt="आपला सुंदर क्षण" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तू जवळ असलीस की साधे क्षणही खास होतात.” 🥹</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYPIcu.md.jpg" alt="तुझ्यासाठी" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“माझ्या प्रत्येक प्रार्थनेत तुझ्या आनंदाची इच्छा असते.” 💞</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYPCnS.md.jpg" alt="आपली खास आठवण" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तुझ्यासोबतच्या आठवणी माझ्या मनात कायम जपलेल्या आहेत.” 📸</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYPqt2.md.jpg" alt="माझं हसू" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तुझा एक मेसेजही माझ्या चेहऱ्यावर हसू आणतो.” 😍</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYPnM7.md.jpg" alt="आपलं उद्याचं स्वप्न" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तुझ्यासोबत भविष्याची स्वप्नं पाहायला आवडतं.” 🏡</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYPA9j.md.jpg" alt="माझी Anishu" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तू जशी आहेस तशीच मला मनापासून आवडतेस.” 🌷</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYPRAx.md.jpg" alt="तुझाच Ashu" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“तुझ्या सोबतीने प्रत्येक स्वप्नाला अर्थ मिळतो.” 💗</p><b>— तुझाच Ashu 💌</b></div>
+   <div class="quote-photo-card"><img src="https://iili.io/nMYP5wQ.md.jpg" alt="कायम तुझाच Ashu" loading="lazy" onerror="this.alt='फोटो लोड होऊ शकला नाही'"><p>“माझ्या प्रत्येक उद्याच्या सुरुवातीला तुझंच नाव असावं.” ♾️❤️</p><b>— तुझाच Ashu 💌</b></div>
+  </div>
+  <div class="quote-card"><div class="quote-mark">“</div><p>तुझा हात हातात असला की, आयुष्याच्या प्रत्येक वाटेवर चालण्याचं धैर्य मिळतं. तू आहेस, एवढंच माझ्यासाठी खूप आहे. 🫶❤️</p><div class="quote-sign">— तुझाच Ashu, फक्त तुझ्यासाठी 💞</div></div>
+  <button class="pill" onclick="burstHearts();nextQuote()">💗 आणखी प्रेम बरसू दे!</button>
+  <div class="gift-nav"><button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button><button class="pill" onclick="go('ask')">🏠 सुरुवातीला जा</button></div>
+ </div>
+</section>
+
+
+<section class="page" id="constellation"><div class="gift-page">
+ <div class="kicker">आकाशातली आपली छोटीशी गोष्ट 🌌</div><h1>आपल्या प्रेमाची तारकावली ✨</h1><p class="sub">अनिशू, या आकाशातल्या प्रत्येक ताऱ्याला स्पर्श कर. प्रत्येक तारा आपल्या प्रेमाची एक खास गोष्ट सांगेल. 💗</p>
+ <div class="new-gift-scene"><h2>✨ सहा तारे, सहा भावना ✨</h2><div class="constellation" id="constellationBox">
+  <button class="constellation-star" style="left:10%;top:16%" onclick="findStar(this,0)" aria-label="पहिला तारा">✦</button><button class="constellation-star" style="left:40%;top:8%" onclick="findStar(this,1)" aria-label="दुसरा तारा">✧</button><button class="constellation-star" style="left:72%;top:20%" onclick="findStar(this,2)" aria-label="तिसरा तारा">✦</button><button class="constellation-star" style="left:22%;top:57%" onclick="findStar(this,3)" aria-label="चौथा तारा">✧</button><button class="constellation-star" style="left:57%;top:52%" onclick="findStar(this,4)" aria-label="पाचवा तारा">✦</button><button class="constellation-star" style="left:82%;top:65%" onclick="findStar(this,5)" aria-label="सहावा तारा">✧</button>
+ </div><p id="starMessage" aria-live="polite">पहिला तारा निवड, Anishu… 🌟</p><div class="treasure-progress"><span id="starProgress"></span></div><div class="reveal-note" id="starFinal">तू माझ्या आयुष्यातली ती चमक आहेस जी कोणत्याही अंधारात हरवत नाही. माझं आकाश म्हणजे तू. ♾️❤️</div></div>
+ <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+</div></section>
+
+<section class="page" id="scratchlove"><div class="gift-page">
+ <div class="kicker">एक छोटंसं गुपित, फक्त तुझ्यासाठी 🎟️</div><h1>प्रेमाचं लकी कार्ड 💌</h1><p class="sub">या कार्डवर बोट फिरवून रंगीत थर खरवड… खाली तुझ्यासाठी लपवलेलं सरप्राइज आहे! ✨</p>
+ <div class="new-gift-scene"><h2>💗 Scratch to Reveal 💗</h2><div class="scratch-wrap"><div class="scratch-under">अनिशू, तू माझ्या आयुष्यातली सगळ्यात सुंदर भेट आहेस! ❤️<br><small>— तुझाच Ashu</small></div><canvas id="scratchCanvas"></canvas></div><p id="scratchStatus">बोटाने किंवा माऊसने कार्ड खरवड. 🥹</p><button class="pill" onclick="clearScratch()">पुन्हा चमकदार कार्ड बनव ✨</button></div>
+ <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+</div></section>
+
+<section class="page" id="lovemirror"><div class="gift-page">
+ <div class="kicker">तुझ्यासाठी एक जादूचा आरसा 🪞</div><h1>अनिशू, स्वतःकडे बघ… 💗</h1><p class="sub">आरशावर टॅप कर. पण लक्षात ठेव—हा आरसा फक्त चेहरा नाही, तर माझ्या नजरेतली तू दाखवतो. 🥹</p>
+ <div class="new-gift-scene"><div class="magic-mirror" id="magicMirror" role="button" tabindex="0" onclick="flipMirror()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipMirror()}"><div class="mirror-inner"><div class="mirror-face mirror-front"><div class="mirror-symbol">🪞</div><h2>जादूचा आरसा</h2><p>इथे टॅप कर… ✨</p></div><div class="mirror-face mirror-back"><div class="mirror-symbol">👑💗</div><h2>माझ्या नजरेतली राणी</h2><p>तू सुंदर आहेस फक्त दिसण्यात नाही—तुझ्या मनात, तुझ्या काळजीत, तुझ्या हसण्यात आणि तू जशी आहेस त्यात. माझ्यासाठी तू खास आहेस. ❤️</p></div></div></div><p id="mirrorHint">आरसा अजून एकदा टॅप केलास तर परत फिरवता येईल. 💞</p></div>
+ <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+</div></section>
+
+<section class="page" id="treasure"><div class="gift-page">
+ <div class="kicker">एक छोटासा प्रेमाचा शोध 🔎</div><h1>लपलेला प्रेमाचा खजिना 🗝️</h1><p class="sub">या जागेत तीन हृदयं लपली आहेत. ती शोधून काढ—शेवटी तुझ्यासाठी एक खास संदेश उघडेल. 💌</p>
+ <div class="new-gift-scene"><h2>💎 शोध सुरू कर, Anishu!</h2><div class="treasure-field" id="treasureField"><button class="hidden-heart" style="left:14%;top:18%" onclick="findTreasure(this,0)" aria-label="लपलेलं हृदय १">💗</button><button class="hidden-heart" style="left:68%;top:29%" onclick="findTreasure(this,1)" aria-label="लपलेलं हृदय २">💖</button><button class="hidden-heart" style="left:42%;top:68%" onclick="findTreasure(this,2)" aria-label="लपलेलं हृदय ३">❤️</button><span style="position:absolute;left:35%;top:37%;font-size:38px;opacity:.45;pointer-events:none">🌸</span><span style="position:absolute;right:8%;bottom:8%;font-size:35px;opacity:.55;pointer-events:none">🎁</span></div><p id="treasureHint" aria-live="polite">इशारा: कधी कधी प्रेम अगदी डोळ्यांसमोर लपलेलं असतं. 😉</p><div class="treasure-progress"><span id="treasureProgress"></span></div><div class="reveal-note" id="treasureFinal">खरा खजिना हा कुठल्याही पेटीत नसतो… तो माझ्या आयुष्यात तू आहेस यात आहे. अनिशू, तू माझ्यासाठी अमूल्य आहेस. 🥹❤️</div></div>
+ <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+</div></section>
+
+<section class="page" id="heartbeat"><div class="gift-page">
+ <div class="kicker">माझ्या हृदयाचा ठोका ❤️</div><h1>आपल्या प्रेमाची धडधड 💓</h1><p class="sub">बटण दाबून धर… प्रत्येक क्षणागणिक हृदयातलं प्रेम उजळत जाईल. १००% झाल्यावर एक गुपित उघडेल. 🫶</p>
+ <div class="new-gift-scene"><div id="heartbeatCore" class="heartbeat-core">💗</div><h2 id="heartbeatTitle">तुझ्यासाठी धडधडतंय…</h2><div class="heart-meter"><span id="heartMeterFill"></span></div><p id="heartbeatPercent">०%</p><button class="hold-button" id="holdHeart" onpointerdown="startHeartbeat(event)" onpointerup="stopHeartbeat(event)" onpointerleave="stopHeartbeat(event)" onpointercancel="stopHeartbeat(event)">❤️ प्रेम दाबून धर</button><div class="reveal-note" id="heartbeatFinal">अनिशू, माझं हृदय प्रत्येक ठोक्यात एकच नाव घेतं—तुझं. मी तुला फक्त आजसाठी नाही, तर प्रत्येक उद्यासाठी निवडतो. तुझाच Ashu. ♾️💗</div><p class="tiny" style="color:#9d002d;margin-top:12px">टीप: बटण सतत दाबून ठेव. सोडलंस तर पुन्हा प्रयत्न करू शकतेस. 🥹</p></div>
+ <button class="pill" onclick="go('gifts')">🎁 दुसरं गिफ्ट पाहा</button>
+</div></section>
+
+
+<!-- Gift 16: a cinematic portal into Ashu's heart -->
+<section class="page" id="heartportal"><div class="gift-page">
+ <div class="kicker">A little doorway to my heart ✨</div><h1>अनिशूसाठी माझ्या हृदयाचं गुपित 💗</h1><p class="sub">या पोर्टलमध्ये तीन जादुई थर आहेत. दरवाजा उघड आणि माझ्या मनात तुझ्यासाठी काय जपलंय ते पाहा. 🌌</p>
+ <div class="new-gift-scene portal-scene"><div class="portal-stars" aria-hidden="true"></div><div class="heart-portal" id="heartPortalVisual"><div class="portal-ring ring-one"></div><div class="portal-ring ring-two"></div><div class="portal-ring ring-three"></div><div class="portal-core">💗</div></div><p class="portal-caption" id="portalCaption">Portal locked — only Anishu can open it 💫</p><button class="pill" id="portalButton" onclick="openHeartPortal()">🌀 Enter My Heart</button><div class="portal-reveal" id="portalReveal"><div class="portal-card"><span>💌</span><h2>You're my favourite place.</h2><p>अनिशू, जगात कितीही सुंदर जागा असल्या तरी माझ्या मनाला शांतता तुझ्याजवळच मिळते. तू माझ्या दिवसातला आनंद, मनातली शांतता आणि उद्याची सुंदर आशा आहेस. माझ्या हृदयात तुझ्यासाठी नेहमी एक खास जागा आहे. ❤️</p><small>— Forever yours, Ashu ♾️</small></div></div></div>
+ <button class="pill" onclick="go('gifts')">🎁 Explore More Gifts</button></div></section>
+
+<!-- Gift 17: interactive touch-friendly love canvas -->
+<section class="page" id="lovecanvas"><div class="gift-page">
+ <div class="kicker">Every little stroke is a little bit of love 🎨</div><h1>आपली प्रेमकहाणी रंगव 💞</h1><p class="sub">बोटाने किंवा माऊसने खालील कॅनव्हासवर काहीतरी सुंदर काढ—हार्ट, फूल, तुमची आद्याक्षरं किंवा फक्त रंगीत रेषा. तयार झाल्यावर surprise उघड! 💗</p>
+ <div class="new-gift-scene canvas-scene"><div class="canvas-toolbar"><button class="paint-swatch active" style="--paint:#e90055" onclick="setLovePaint('#e90055',this)" aria-label="Pink paint">💗</button><button class="paint-swatch" style="--paint:#7c3aed" onclick="setLovePaint('#7c3aed',this)" aria-label="Purple paint">💜</button><button class="paint-swatch" style="--paint:#ff8a00" onclick="setLovePaint('#ff8a00',this)" aria-label="Orange paint">🧡</button><button class="paint-swatch" style="--paint:#0891b2" onclick="setLovePaint('#0891b2',this)" aria-label="Blue paint">💙</button><button class="paint-swatch" style="--paint:#16834a" onclick="setLovePaint('#16834a',this)" aria-label="Green paint">💚</button><button class="pill canvas-clear" onclick="clearLoveCanvas()">↺ Clear Canvas</button></div><div class="love-canvas-frame"><canvas id="loveCanvas" aria-label="Draw your own love picture"></canvas><div class="canvas-watermark" id="canvasWatermark">Made with love for Anishu ✨</div></div><p class="canvas-tip" id="canvasTip">Tip: try drawing a heart with your finger 💗</p><button class="pill" onclick="revealCanvasLove()">💌 Reveal the Secret Behind My Drawing</button><div class="reveal-note" id="canvasReveal">तू कोणताही रंग निवड, कोणतंही चित्र काढ—माझ्या आयुष्यात रंग भरलेस ते तू. तुझ्यासोबतची साधीशी आठवणसुद्धा माझ्यासाठी एखाद्या सुंदर चित्रासारखी आहे. हे चित्र परिपूर्ण असण्याची गरज नाही; जसं आपलं नातं, तसं ते खास आहे. 🥹❤️</div></div>
+ <button class="pill" onclick="go('gifts')">🎁 Explore More Gifts</button></div></section>
+
+<!-- Gift 18: release animated love lanterns -->
+<section class="page" id="lanternlove"><div class="gift-page">
+ <div class="kicker">Five little lights, five wishes for us 🏮</div><h1>आपल्या प्रेमाचे आकाशकंदील 🌙</h1><p class="sub">प्रत्येक कंदिलावर टॅप कर. प्रत्येकात आपल्यासाठी एक छोटीशी इच्छा आहे. पाचही कंदील उजळले की त्यांना आकाशात सोडता येईल. ✨</p>
+ <div class="new-gift-scene lantern-scene"><div class="lantern-sky" id="lanternSky"><div class="lantern-moon">🌙</div><button class="love-lantern" onclick="lightLantern(this,0)" aria-label="Light lantern one"><span>🏮</span><small>Wish 1</small></button><button class="love-lantern" onclick="lightLantern(this,1)" aria-label="Light lantern two"><span>🏮</span><small>Wish 2</small></button><button class="love-lantern" onclick="lightLantern(this,2)" aria-label="Light lantern three"><span>🏮</span><small>Wish 3</small></button><button class="love-lantern" onclick="lightLantern(this,3)" aria-label="Light lantern four"><span>🏮</span><small>Wish 4</small></button><button class="love-lantern" onclick="lightLantern(this,4)" aria-label="Light lantern five"><span>🏮</span><small>Wish 5</small></button></div><p id="lanternWish" class="lantern-wish" aria-live="polite">पहिला कंदील निवडून आपली पहिली इच्छा उजळव. 💫</p><div class="lantern-progress"><span id="lanternProgress"></span></div><button class="pill" id="releaseLanternsButton" onclick="releaseLoveLanterns()" disabled>🌠 Release Our Wishes</button><div class="reveal-note" id="lanternFinal">माझी सगळ्यात मोठी इच्छा अगदी साधी आहे—तू आनंदी राहावी, तुझी स्वप्नं पूर्ण व्हावीत आणि त्या प्रवासात तुला समजून घेणारा, तुझ्या बाजूने उभा राहणारा Ashu कायम मिळावा. आपल्या प्रत्येक उद्यासाठी प्रेम आणि प्रकाश. ❤️♾️</div></div>
+ <button class="pill" onclick="go('gifts')">🎁 Explore More Gifts</button></div></section>
+
+<!-- Gift 19: choose-your-own magical love adventure -->
+<section class="page" id="loveadventure"><div class="gift-page">
+ <div class="kicker">A tiny world made just for you 🔮</div><h1>अनिशूची जादुई Love Adventure 🗺️</h1><p class="sub">तीन रहस्यमय वाटांपैकी एक निवड. प्रत्येक वाटेत वेगळी जादू आहे. तिन्ही वाटा पूर्ण केल्यावर शेवटचं secret treasure उघडेल! 💎</p>
+ <div class="new-gift-scene adventure-scene"><div class="adventure-sky"><div class="adventure-orb orb-pink">💗</div><div class="adventure-orb orb-purple">🦋</div><div class="adventure-orb orb-gold">⭐</div><div class="adventure-title">Choose your path, Anishu</div></div><div class="adventure-paths"><button class="adventure-path" onclick="chooseAdventure(0,this)"><span>🌹</span><b>Rose Garden</b><small>एक गुपित भावना</small></button><button class="adventure-path" onclick="chooseAdventure(1,this)"><span>🦋</span><b>Butterfly Bridge</b><small>एक सुंदर आठवण</small></button><button class="adventure-path" onclick="chooseAdventure(2,this)"><span>🌠</span><b>Starlight Castle</b><small>एक स्वप्न आपल्यासाठी</small></button></div><div id="adventureMessage" class="adventure-message" aria-live="polite">एक वाट निवड… जादू तुझी वाट पाहतेय. ✨</div><div class="adventure-progress"><span id="adventureProgress"></span></div><p id="adventureCount" class="tiny">0 / 3 paths explored</p><div class="reveal-note" id="adventureFinal"><div class="adventure-crown">👑💗</div><h2>You found the real treasure!</h2><p>या तिन्ही वाटांच्या शेवटी एकच गोष्ट सापडते—माझ्या आयुष्यात तू असणं. अनिशू, तू फक्त माझ्या गोष्टीतली एक व्यक्ती नाहीस; तू माझ्या आवडत्या गोष्टीचा सगळ्यात सुंदर भाग आहेस. तुझाच Ashu. ❤️</p></div><button class="pill" onclick="resetAdventure()">🔄 Play the Adventure Again</button></div>
+ <button class="pill" onclick="go('gifts')">🎁 Explore More Gifts</button></div></section>
+
+<!-- Gift 20: date idea spinner -->
+<section class="page" id="dateidea"><div class="gift-page">
+ <div class="kicker">एक दिवस, फक्त आपण दोघं 🎡</div><h1>आपल्या Dream Date ची जादू ✨</h1><p class="sub">चाक फिरव आणि आपली पुढची छोटीशी स्वप्नातली डेट कोणती असेल ते शोध. मोठ्या गोष्टी नकोत—तुझी साथ असेल तर साधा दिवसही खास. ❤️</p>
+ <div class="new-gift-scene"><div class="date-wheel-wrap"><div class="date-wheel-pointer">▼</div><div class="date-wheel" id="dateWheel">💗</div></div><div id="dateIdeaResult" class="date-idea-result">आपली डेट कोणती असेल? चाक फिरवून पाहूया! 💞</div><button class="pill" id="spinDateButton" onclick="spinDateWheel()">🎡 Spin for Our Dream Date!</button><p class="tiny" style="color:#9d002d">ही फक्त कल्पनांची गंमत आहे—तुला आवडेल ती डेट आपण निवडू शकतो. 🌸</p></div>
+ <button class="pill" onclick="go('gifts')">🎁 Explore More Gifts</button></div></section>
+
+<audio id="music" loop></audio>
+<audio id="giftSong" preload="none" src="https://mp3tourl.com/audio/1791832271572-ca36bc99-fbfb-414e-b1bb-91fc325a373c.mp3"></audio>
+<script>
+// Photos supplied by Ashu (direct public image links). Images are already placed in the page above.
+const PHOTO_URLS = [
+  "https://iili.io/nMY5nZg.md.jpg",
+  "https://iili.io/nMYO657.md.jpg",
+  "https://iili.io/nMYOibe.md.jpg",
+  "https://iili.io/nMYOgg2.md.jpg",
+  "https://iili.io/nMYO4JS.md.jpg",
+  "https://iili.io/nMYOydB.md.jpg",
+  "https://iili.io/nMYPIcu.md.jpg",
+  "https://iili.io/nMYPCnS.md.jpg",
+  "https://iili.io/nMYPqt2.md.jpg",
+  "https://iili.io/nMYPnM7.md.jpg",
+  "https://iili.io/nMYPA9j.md.jpg",
+  "https://iili.io/nMYPRAx.md.jpg",
+  "https://iili.io/nMYP5wQ.md.jpg"
+];
+const SONG_URL = 'https://mp3tourl.com/audio/1791629107304-80531e9b-a794-4797-b203-ddfc7df4e673.mp3'; // Original background music — keep unchanged
+let reasonIndex=0;
+const reasons=[
+'तुझं हसू दिसलं की माझा पूर्ण दिवस सुंदर होतो. 🥹❤️',
+'तू माझं ऐकून घेतेस, त्यामुळे मन हलकं होतं. 🫶',
+'तुझ्याशी बोललं की सगळा थकवा कुठच्या कुठे पळतो. 😌💗',
+'तुझा रागसुद्धा मला गोड वाटतो… पण थोडाच वेळ! 😂❤️',
+'तू माझ्या आयुष्यातली सगळ्यात सुंदर सवय झाली आहेस. 💞',
+'तुझा आवाज ऐकला की मनाला शांत वाटतं. 🎶🥹',
+'तू छोट्या छोट्या गोष्टींमध्येही आनंद शोधतेस. ✨',
+'तू माझ्यावर विश्वास ठेवतेस, हे माझ्यासाठी खूप मोठं आहे. 🤝❤️',
+'तू जवळ नसलीस तरी मनात कायम माझ्यासोबत असतेस. 🌙💗',
+'तुझ्यासोबत साधा दिवससुद्धा खास बनतो. 🌸',
+'तू माझ्या वेडेपणाला समजून घेतेस. 🤭💕',
+'तुझं काळजी घेणं मला खूप आपलंसं वाटतं. 🥹',
+'तुझ्यासोबत भविष्याची स्वप्नं पाहायला आवडतं. 🏡❤️',
+'तू मला माझ्यातलं चांगलं रूप बनायला प्रेरणा देतेस. 🌟',
+'तुझ्या एका मेसेजने चेहऱ्यावर हसू येतं. 📱😍',
+'तू माझी प्रेयसीच नाही, माझी जिवाभावाची मैत्रीणही आहेस. 🫂',
+'तुझ्यासोबतच्या आठवणी माझ्यासाठी खजिना आहेत. 📸💖',
+'तू माझ्या आनंदात आनंदी होतेस आणि दुःखात साथ देतेस. 🤍',
+'तुझ्या डोळ्यांत पाहिलं की बाकी सगळं विसरायला होतं. 👀💘',
+'तू जशी आहेस तशीच मला खूप आवडतेस—काहीही बदलायची गरज नाही. 🌷',
+'आणि सगळ्यात मोठं कारण… तू म्हणजे माझी Anishu, माझं आज आणि माझं उद्याही! ♾️❤️'
+]
+function playBackgroundSong(){
+  const player=document.getElementById('music');
+  if(!player || !player.src) return;
+  player.volume=0.65;
+  player.play().then(()=>{
+    const msg=document.getElementById('songMsg');
+    if(msg) msg.textContent='गाणं सुरू आहे… फक्त तुझ्यासाठी, Anishu. 🎶💗';
+  }).catch(()=>{
+    const msg=document.getElementById('songMsg');
+    if(msg) msg.textContent='गाणं सुरू करण्यासाठी Play बटणावर टॅप कर. 🎶';
+  });
+}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='calendar')renderCurrentCalendar();window.scrollTo(0,0)}
+const marathiQuotes=[
+'तू सोबत असलीस की आयुष्य सुंदर वाटतं, तुझ्या एका हसण्यात माझं पूर्ण जग सामावतं. ❤️',
+'तुझा हात हातात असला की कोणत्याही वाटेची भीती वाटत नाही. 🫶',
+'माझ्या प्रत्येक प्रार्थनेत एकच नाव असतं… Anishu, तू नेहमी आनंदी राहावी. 🥹💗',
+'तू माझ्या आयुष्यात आलीस आणि साध्या क्षणांनाही खास अर्थ मिळाला. 🌸',
+'तुझ्यावरचं प्रेम शब्दांत मावणार नाही; ते माझ्या प्रत्येक कृतीत दिसावं एवढीच इच्छा. ♾️❤️',
+'जग कितीही बदललं तरी माझ्या मनाचा पत्ता कायम तुझंच नाव सांगेल. 💌',
+'तुझ्या हसण्यामागचं कारण व्हायचंय मला, तुझ्या अश्रूंचं कारण कधीच नाही. 🫂',
+'तू माझी आजची खुशी, उद्याची आशा आणि आयुष्यभराची साथ आहेस. 💍'
+];
+let quoteIndex=0;
+function nextQuote(){quoteIndex=(quoteIndex+1)%marathiQuotes.length;document.getElementById('quoteText').textContent=marathiQuotes[quoteIndex];burstHearts()}
+function renderReason(){const n=reasonIndex+1;document.getElementById('reasonNumber').textContent='REASON '+String(n).padStart(2,'0')+' / 21';document.getElementById('reason').textContent=reasons[reasonIndex];document.getElementById('reasonEmoji').textContent=['🥹💗✨','🫶💞','😌🌸','😂❤️','💖🌷','🎶🥹','✨🌈','🤝❤️','🌙💗','🌸💞','🤭💕','🥹🫂','🏡❤️','🌟💘','📱😍','🫂💖','📸💗','🤍🫶','👀💘','🌷❤️','♾️💋'][reasonIndex];document.getElementById('reasonProgress').style.width=(n/21*100)+'%';document.getElementById('reactionNote').textContent='तुझी reaction निवड ना, Anishu! 💞';document.getElementById('allReasons').style.display='none';}
+function nextReason(){reasonIndex=(reasonIndex+1)%reasons.length;renderReason();burstHearts()}
+function prevReason(){reasonIndex=(reasonIndex-1+reasons.length)%reasons.length;renderReason();burstHearts()}
+function react(emoji,message){document.getElementById('reactionNote').textContent=emoji+' '+message;burstHearts()}
+function burstHearts(){for(let i=0;i<5;i++){let e=document.createElement('span');e.className='sparkle';e.textContent=['💗','💕','✨','❤️','🥹'][Math.floor(Math.random()*5)];e.style.left=(20+Math.random()*60)+'vw';e.style.top=(50+Math.random()*30)+'vh';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
+function showAllReasons(){const box=document.getElementById('allReasons');box.innerHTML='<h2 style="margin:0 0 12px">Anishu साठी २१ कारणं 💖</h2>'+reasons.map((r,i)=>'<p style="margin:8px 0"><b>'+(i+1)+'.</b> '+r+'</p>').join('');box.style.display=box.style.display==='none'?'block':'none'}
+renderReason();
+function renderCurrentCalendar(){
+ const days=document.getElementById('days'); if(!days)return;
+ days.innerHTML='';
+ const now=new Date();
+ const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const week=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ document.getElementById('currentMonthLabel').textContent=monthNames[now.getMonth()]+' '+now.getFullYear();
+ week.forEach(x=>{const e=document.createElement('div');e.className='day';e.textContent=x;days.appendChild(e)});
+ const firstDay=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+ const totalDays=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ for(let blank=0;blank<firstDay;blank++){const e=document.createElement('div');e.className='day empty';e.setAttribute('aria-hidden','true');e.textContent='';days.appendChild(e)}
+ for(let i=1;i<=totalDays;i++){const e=document.createElement('div');e.className='day'+(i===now.getDate()?' special today':'');e.textContent=i;if(i===now.getDate())e.setAttribute('aria-label','Today, '+i+' '+monthNames[now.getMonth()]+' '+now.getFullYear());days.appendChild(e)}
+ document.getElementById('todayDateLabel').textContent='Today: '+now.getDate()+' '+monthNames[now.getMonth()]+' '+now.getFullYear()+' 💗';
+}
+renderCurrentCalendar();
+// Optional music: paste a direct public MP3/audio URL in SONG_URL above.
+const audioPlayer=document.getElementById('music');if(SONG_URL && !SONG_URL.startsWith('PASTE_')) audioPlayer.src=SONG_URL;
+function playSong(){
+  const player=document.getElementById('giftSong');
+  const bg=document.getElementById('music');
+  if(!player || !player.src){document.getElementById('songMsg').textContent='गाण्याची लिंक उपलब्ध नाही. ❤️';return;}
+  // Pause background music first so the two tracks never overlap.
+  if(bg) bg.pause();
+  player.play().then(()=>document.getElementById('songMsg').textContent='हे गाणं फक्त तुझ्यासाठी, Anishu. 🎶💗')
+    .catch(()=>{
+      // If the gift song fails to start, restore the background track.
+      if(bg) bg.play().catch(()=>{});
+      document.getElementById('songMsg').textContent='गाणं सुरू करण्यासाठी पुन्हा Play वर टॅप कर. 🎶';
+    });
+}
+function pauseSong(){
+  const player=document.getElementById('giftSong');
+  const bg=document.getElementById('music');
+  if(player) player.pause();
+  // Resume background music only after the gift song has stopped.
+  if(bg) bg.play().catch(()=>{});
+  document.getElementById('songMsg').textContent='गाणं थांबवलं आहे. Background music पुन्हा सुरू केलं आहे. 💗';
+}
+document.getElementById('giftSong').addEventListener('ended',()=>{
+  const bg=document.getElementById('music');
+  if(bg) bg.play().catch(()=>{});
+});
+
+// Interactive details for Gifts 11–15. Kept self-contained so original gifts remain untouched.
+const constellationLines=[
+'तुझं हसू माझ्या दिवसातला पहिला सूर्यकिरण आहे. ☀️💗',
+'तुझी काळजी माझ्या मनाला घरासारखी शांतता देते. 🏡',
+'तू जवळ असलीस की अगदी शांतताही सुंदर वाटते. 🌙',
+'तुझ्यासोबत छोट्या गोष्टींमध्येही मोठा आनंद सापडतो. 🌸',
+'तुझ्यावर विश्वास ठेवणं आणि तुझ्यासोबत वाढणं मला आवडतं. 🫶',
+'माझ्या आकाशातला सर्वात उजळ तारा म्हणजे तू, Anishu. ♾️❤️'];
+let foundStars=new Set();
+function findStar(btn,i){if(foundStars.has(i))return;foundStars.add(i);btn.classList.add('found');document.getElementById('starMessage').textContent=constellationLines[i];document.getElementById('starProgress').style.width=(foundStars.size/6*100)+'%';burstHearts();if(foundStars.size===6)document.getElementById('starFinal').classList.add('show');}
+let scratchReady=false,scratchDrawing=false,scratchCount=0;
+function initScratch(){setTimeout(()=>{const c=document.getElementById('scratchCanvas');if(!c)return;const rect=c.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(rect.width*dpr);c.height=Math.round(rect.height*dpr);const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';const grad=ctx.createLinearGradient(0,0,rect.width,rect.height);grad.addColorStop(0,'#ff8eb0');grad.addColorStop(.5,'#d9003b');grad.addColorStop(1,'#8d0025');ctx.fillStyle=grad;ctx.fillRect(0,0,rect.width,rect.height);ctx.fillStyle='#fff';ctx.font='bold 23px Arial';ctx.textAlign='center';ctx.fillText('इथे खरवडून पाहा ✨',rect.width/2,rect.height/2);ctx.font='16px Arial';ctx.fillText('तुझ्यासाठी गुपित लपलंय 💌',rect.width/2,rect.height/2+30);ctx.globalCompositeOperation='destination-out';scratchReady=true;scratchCount=0;document.getElementById('scratchStatus').textContent='बोटाने किंवा माऊसने कार्ड खरवड. 🥹';},80);}
+function scratchAt(e){const c=document.getElementById('scratchCanvas');if(!c||!scratchReady)return;const r=c.getBoundingClientRect();const ctx=c.getContext('2d');ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,23,0,Math.PI*2);ctx.fill();scratchCount++;if(scratchCount>25){document.getElementById('scratchStatus').textContent='थोडं अजून खरवड… तुझं सरप्राइज जवळ आलंय! 💗';}if(scratchCount>65){c.style.opacity='.08';document.getElementById('scratchStatus').textContent='सरप्राइज उघडलं! तूच माझ्यासाठी सगळ्यात सुंदर भेट आहेस. ❤️';burstHearts();}}
+(function setupScratch(){const c=document.getElementById('scratchCanvas');if(!c)return;c.addEventListener('pointerdown',e=>{scratchDrawing=true;c.setPointerCapture?.(e.pointerId);scratchAt(e)});c.addEventListener('pointermove',e=>{if(scratchDrawing)scratchAt(e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>c.addEventListener(ev,()=>scratchDrawing=false));})();
+function clearScratch(){const c=document.getElementById('scratchCanvas');if(c)c.style.opacity='1';initScratch();}
+function flipMirror(){document.getElementById('magicMirror').classList.toggle('flipped');burstHearts();}
+let foundTreasures=new Set();function findTreasure(btn,i){if(foundTreasures.has(i))return;foundTreasures.add(i);btn.classList.add('found');document.getElementById('treasureHint').textContent=['एक हृदय सापडलं! तुझं हसू असंच जप. 💗','दुसरंही सापडलं! तू माझ्या मनाच्या अजून जवळ आलीस. 💖','शेवटचं हृदय सापडलं! आता खजिना उघडला. ❤️'][i];document.getElementById('treasureProgress').style.width=(foundTreasures.size/3*100)+'%';burstHearts();if(foundTreasures.size===3)document.getElementById('treasureFinal').classList.add('show');}
+let heartbeatTimer=null,heartbeatValue=0;function startHeartbeat(e){e.preventDefault();if(heartbeatTimer)return;const core=document.getElementById('heartbeatCore');core.classList.add('pumping');document.getElementById('heartbeatTitle').textContent='प्रेम वाढतंय… अजून थोडं! 💞';heartbeatTimer=setInterval(()=>{heartbeatValue=Math.min(100,heartbeatValue+2);document.getElementById('heartMeterFill').style.width=heartbeatValue+'%';document.getElementById('heartbeatPercent').textContent=heartbeatValue+'%';if(heartbeatValue>=100){clearInterval(heartbeatTimer);heartbeatTimer=null;core.classList.remove('pumping');document.getElementById('heartbeatTitle').textContent='प्रेम पूर्ण झालं! ❤️';document.getElementById('heartbeatFinal').classList.add('show');document.getElementById('holdHeart').textContent='💖 प्रेम उघडलं!';burstHearts();}} ,80);}
+function stopHeartbeat(e){if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null;}document.getElementById('heartbeatCore').classList.remove('pumping');if(heartbeatValue<100)document.getElementById('heartbeatTitle').textContent='हरकत नाही… पुन्हा प्रेम दाबून धर. 💗';}
+
+function openMissLetter(){document.getElementById('missLetter').hidden=false;burstHearts();}
+const quizData=[{q:'Ashu चं favourite person कोण? 😏',opts:['Anishu ❤️','Chocolate 🍫','झोप 😴','फोन 📱'],correct:0,good:'बरोबर! माझी favourite person तूच आहेस. 😘'},{q:'Ashu ला तुझ्यात सगळ्यात जास्त काय आवडतं?',opts:['तुझं हसू 😊','तुझी काळजी 🫶','तुझा आवाज 🎶','हे सगळंच! 💗'],correct:3,good:'अगदी बरोबर! तुझ्यातलं सगळंच आवडतं. 🥹'},{q:'Ashu च्या future मध्ये कोण आहे?',opts:['फक्त मी 😎','Anishu आणि Ashu 🏡','फक्त pizza 🍕','माहित नाही 🙈'],correct:1,good:'हो! आपल्या दोघांची सुंदर गोष्ट अजून बाकी आहे. ♾️'}];let quizIndex=0;function renderQuiz(){const q=quizData[quizIndex];document.getElementById('quizCount').textContent='QUESTION '+(quizIndex+1)+' / '+quizData.length;document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='';document.getElementById('quizNext').hidden=true;const box=document.getElementById('quizOptions');box.innerHTML='';q.opts.forEach((opt,i)=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.disabled=true);document.getElementById('quizFeedback').textContent=i===q.correct?q.good:'अगं पुन्हा विचार कर… hint: उत्तरात Anishu आहे! 🥹❤️';if(i===q.correct)burstHearts();document.getElementById('quizNext').hidden=false;document.getElementById('quizNext').textContent=quizIndex===quizData.length-1?'Final surprise पाहा 💎':'पुढचा प्रश्न 💗';};box.appendChild(b)});}function nextQuiz(){if(quizIndex<quizData.length-1){quizIndex++;renderQuiz()}else{go('finale')}}renderQuiz();setInterval(()=>{if(document.hidden)return;const active=document.querySelectorAll('.floating-heart');if(active.length>=8)active[0].remove();const e=document.createElement('span');e.className='floating-heart';e.textContent=['💗','💕','💖','✨','🌹','🌹'][Math.floor(Math.random()*6)];e.style.left=(Math.random()*96)+'vw';e.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),6500)},2400);
+
+// Gifts 16–19: four distinct interactive experiences in the original theme.
+function openHeartPortal(){const portal=document.getElementById('heartPortalVisual');portal.classList.add('opened');document.getElementById('portalCaption').textContent='Portal unlocked — welcome to my heart, Anishu ❤️';document.getElementById('portalButton').textContent='💗 The Door to My Heart Is Open';document.getElementById('portalReveal').classList.add('show');burstHearts();}
+let lovePaint='#e90055',loveCanvasReady=false,loveDrawing=false,loveStrokes=0;
+function setupLoveCanvas(){const c=document.getElementById('loveCanvas');if(!c||loveCanvasReady)return;const rect=c.getBoundingClientRect();const ratio=window.devicePixelRatio||1;c.width=Math.max(1,Math.floor(rect.width*ratio));c.height=Math.max(1,Math.floor(rect.height*ratio));const ctx=c.getContext('2d');ctx.scale(ratio,ratio);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle=lovePaint;loveCanvasReady=true;const point=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};c.addEventListener('pointerdown',e=>{loveDrawing=true;c.setPointerCapture?.(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();loveStrokes++;document.getElementById('canvasTip').textContent='तुझ्या हाताने रंगतंय आपलं छोटंसं जग… 💗'});c.addEventListener('pointermove',e=>{if(!loveDrawing)return;const p=point(e);ctx.strokeStyle=lovePaint;ctx.lineWidth=5;ctx.lineTo(p.x,p.y);ctx.stroke();loveStrokes++});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>c.addEventListener(ev,()=>loveDrawing=false));}
+function setLovePaint(color,button){lovePaint=color;document.querySelectorAll('.paint-swatch').forEach(b=>b.classList.remove('active'));button.classList.add('active');const c=document.getElementById('loveCanvas');if(c){const ctx=c.getContext('2d');ctx.strokeStyle=color;}}
+function clearLoveCanvas(){const c=document.getElementById('loveCanvas');if(!c)return;const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);loveStrokes=0;document.getElementById('canvasReveal').classList.remove('show');document.getElementById('canvasTip').textContent='Tip: try drawing a heart with your finger 💗';}
+function revealCanvasLove(){document.getElementById('canvasReveal').classList.add('show');document.getElementById('canvasTip').textContent=loveStrokes>4?'Your masterpiece is one of a kind—just like our story. 💖':'तुझं चित्र अजून साधं असलं तरी त्यामागची भावना खास आहे. 💗';burstHearts();}
+const lanternWishes=['तुझी प्रत्येक छोटी-मोठी स्वप्नं पूर्ण होवोत. 🌟','आपण एकमेकांचं मन नेहमी समजून घेऊ. 🫶','आपल्या आयुष्यात हसण्याचे क्षण वाढत राहोत. 🌸','कठीण दिवसांतही आपण एकमेकांची साथ सोडू नये. 🤝','आपल्या उद्यांमध्ये प्रेम, विश्वास आणि शांतता असो. ♾️'];let litLanterns=new Set(),lanternsReleased=false;
+function lightLantern(btn,i){if(litLanterns.has(i)||lanternsReleased)return;litLanterns.add(i);btn.classList.add('lit');document.getElementById('lanternWish').textContent=lanternWishes[i];document.getElementById('lanternProgress').style.width=(litLanterns.size/5*100)+'%';if(litLanterns.size===5){document.getElementById('releaseLanternsButton').disabled=false;document.getElementById('lanternWish').textContent='पाचही इच्छा उजळल्या! आता त्यांना आपल्या आकाशात सोडूया. 🌠';burstHearts();}}
+function releaseLoveLanterns(){if(litLanterns.size<5||lanternsReleased)return;lanternsReleased=true;document.getElementById('lanternSky').classList.add('released');document.getElementById('releaseLanternsButton').textContent='✨ Our Wishes Are in the Sky';document.getElementById('lanternFinal').classList.add('show');document.getElementById('lanternWish').textContent='बघ अनिशू… आपल्या इच्छा आकाशात चमकत आहेत. ❤️';burstHearts();}
+const adventureStories=[
+'🌹 Rose Garden: तुझं हसू माझ्या दिवसात फुलांसारखं उमलतं. तुला आनंदी ठेवण्यासाठी मोठ्या गोष्टींची गरज नाही—तुझं मनापासून हसणं पुरेसं आहे. ❤️',
+'🦋 Butterfly Bridge: आपल्या छोट्या छोट्या आठवणी माझ्यासाठी मौल्यवान आहेत. एखादा साधा मेसेज, थोड्या गप्पा किंवा एकत्र हसलेला क्षण—हेच माझे favourite treasures आहेत. 💌',
+'🌠 Starlight Castle: माझं स्वप्न परिपूर्ण आयुष्याचं नाही; तर असं आयुष्य, जिथे आपण एकमेकांना ऐकू, समजून घेऊ आणि प्रत्येक नवीन स्वप्नासाठी एकमेकांना प्रोत्साहन देऊ. ♾️'
+];let adventureFound=new Set();
+function chooseAdventure(i,btn){if(adventureFound.has(i))return;adventureFound.add(i);btn.classList.add('chosen');btn.disabled=true;document.getElementById('adventureMessage').textContent=adventureStories[i];document.getElementById('adventureProgress').style.width=(adventureFound.size/3*100)+'%';document.getElementById('adventureCount').textContent=adventureFound.size+' / 3 paths explored';if(adventureFound.size===3){document.getElementById('adventureFinal').classList.add('show');burstHearts();}}
+function resetAdventure(){adventureFound.clear();document.querySelectorAll('.adventure-path').forEach(b=>{b.disabled=false;b.classList.remove('chosen')});document.getElementById('adventureProgress').style.width='0%';document.getElementById('adventureCount').textContent='0 / 3 paths explored';document.getElementById('adventureMessage').textContent='एक वाट निवड… जादू तुझी वाट पाहतेय. ✨';document.getElementById('adventureFinal').classList.remove('show');}
+const dateIdeas=[
+'🌅 सूर्यास्त पाहत फिरायला जाऊया—हातात हात, मनात हजार गोष्टी.',
+'☕ पावसात गरम चहा आणि मनसोक्त गप्पा—फोन बाजूला, फक्त आपण.',
+'🍦 तुझ्या आवडीचं आईस्क्रीम आणि एक छोटासा फोटो-वॉक.',
+'🎶 आपली आवडती गाणी ऐकत छोटीशी ड्राइव्ह आणि खूप हसू.',
+'🌸 फुलांच्या बागेत फिरणं, सुंदर फोटो आणि तुझ्यासाठी एक छोटं फूल.',
+'🍕 घरीच मूव्ही नाईट—स्नॅक्स, ब्लँकेट आणि तुझी निवडलेली फिल्म.',
+'📸 आपल्या आवडत्या आठवणींचे फोटो पुन्हा पाहत नवीन आठवणी बनवूया.',
+'🌌 रात्री आकाशाकडे बघत स्वप्नं बोलूया—कसलाही घाईचा प्लॅन नाही.'
+];let dateSpinCount=0;function spinDateWheel(){const wheel=document.getElementById('dateWheel');const btn=document.getElementById('spinDateButton');if(btn.disabled)return;btn.disabled=true;wheel.classList.add('spinning');dateSpinCount++;const chosen=Math.floor(Math.random()*dateIdeas.length);wheel.style.transform='rotate('+(1440+Math.random()*1440)+'deg)';document.getElementById('dateIdeaResult').textContent='चाक फिरतंय… आपली छोटीशी जादू ठरतेय! 💫';setTimeout(()=>{document.getElementById('dateIdeaResult').textContent=dateIdeas[chosen];wheel.classList.remove('spinning');wheel.style.transform='rotate('+(dateSpinCount*360)+'deg)';btn.disabled=false;btn.textContent='🔄 दुसरी डेट निवड';burstHearts();},3250);}
+
+
+document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('tab-hidden',document.hidden);});
+</script>
+</body>
+</html>
